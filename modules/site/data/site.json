@@ -1,0 +1,12 @@
+{
+  "navigation": {
+    "services": "Services",
+    "process": "Our process",
+    "contact": "Let’s talk"
+  },
+  "contact": {
+    "title": "What would you like to build?",
+    "email": "hello@example.com",
+    "back": "Back to top"
+  }
+}

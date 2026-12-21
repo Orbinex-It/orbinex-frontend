@@ -51,3 +51,11 @@ Optionally set SEO_FEED_URL to a server-accessible JSON endpoint. Return an arra
 Optional fields include image and noIndex. Feed data and the sitemap are eligible for refresh after five minutes on request. Without a valid feed, the sitemap lists discovered static public pages and metadata uses local defaults. Keep private content outside public routes.
 
 Render <PageJsonLd path="/" /> with the same concrete path as pageMetadata on public pages. It links the WebPage to the site schema and skips pages marked noIndex.
+
+## Public layout
+
+Place public pages under app/(public) to inherit the header and footer. Edit modules/site/data/site.json for navigation and contact details. Replace the sample email before publishing. SITE_API_URL accepts the same response envelope as HOME_API_URL with navigation and contact in data. When unset, the layout also supports a combined HOME_API_URL response.
+
+## Homepage
+
+Edit modules/home/data/home.json for local content. To load content remotely, set HOME_API_URL to a public GET endpoint returning { "success": true, "message": "OK", "data": ... } with the same fields as the JSON file. The server validates data using modules/home/types.ts and falls back to local content if the request fails. The page revalidates every five minutes.

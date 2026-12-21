@@ -1,0 +1,49 @@
+{
+  "hero": {
+    "label": "Software development & IT solutions",
+    "title": "Custom software",
+    "highlight": "built around you.",
+    "description": "We design, build and maintain web and mobile apps that fit the way your business works.",
+    "primary": "Start a project",
+    "secondary": "Explore services"
+  },
+  "services": {
+    "label": "What we do",
+    "title": "Our services",
+    "items": [
+      {
+        "icon": "web",
+        "title": "Web development",
+        "description": "From company websites to internal dashboards, we build responsive web applications for your team and customers."
+      },
+      {
+        "icon": "mobile",
+        "title": "Mobile apps",
+        "description": "We turn your product idea into an iOS or Android app, from the first prototype through store submission."
+      },
+      {
+        "icon": "systems",
+        "title": "Software integration",
+        "description": "We connect the tools you already use through APIs, so your team spends less time moving data by hand."
+      }
+    ]
+  },
+  "process": {
+    "label": "Our process",
+    "title": "How we work",
+    "steps": [
+      {
+        "title": "Understand",
+        "description": "We map your workflow together and agree on what the first release needs to do."
+      },
+      {
+        "title": "Design and build",
+        "description": "You review a prototype, then test working features as we develop them."
+      },
+      {
+        "title": "Launch and support",
+        "description": "We deploy your software, walk your team through it and help with ongoing updates."
+      }
+    ]
+  }
+}
