@@ -21,6 +21,9 @@ export function GuestOnlyRoute({ children }: { children: React.ReactNode }) {
     router.replace(sessionDestination());
   }, [initialized, router, user, isFetching, error]);
 
+  // A failed session lookup must not block public forms for visitors.
+  if (!user) return <>{children}</>;
+
   if (unavailable)
     return (
       <div role="alert" className="space-y-3 p-6 text-sm">
@@ -31,7 +34,5 @@ export function GuestOnlyRoute({ children }: { children: React.ReactNode }) {
       </div>
     );
 
-  if (!initialized || user) return null;
-
-  return <>{children}</>;
+  return null;
 }
