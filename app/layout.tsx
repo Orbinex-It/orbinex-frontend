@@ -2,7 +2,6 @@ import "./globals.css";
 import { Inter } from "next/font/google";
 import { ReduxProvider } from "@/redux/ReduxProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { buildMetadata } from "@/lib/seo/metadata";
 import { buildWebSiteSchema } from "@/lib/seo/structured-data";
 import { seoConfig } from "@/lib/seo/seo.config";
 import type { Metadata } from "next";
@@ -11,7 +10,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 
 const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
-  ...buildMetadata(),
+  description: seoConfig.defaultDescription,
   metadataBase: new URL(seoConfig.siteUrl),
   title: { default: seoConfig.defaultTitle, template: seoConfig.titleTemplate },
   applicationName: seoConfig.siteName,
@@ -23,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang={seoConfig.locale.replace("_", "-")}>
       <body className={inter.className}>
         <JsonLd data={buildWebSiteSchema()} />
         <TooltipProvider>

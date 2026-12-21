@@ -112,7 +112,7 @@ export function RegisterForm() {
           </p>
         ) : (
           <p className="text-[11px] text-muted-foreground">
-            Used for order tracking, delivery notifications and SMS updates.
+            Use this number to sign in.
           </p>
         )}
       </div>

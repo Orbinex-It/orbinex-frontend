@@ -1,9 +1,12 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo/seo.config";
+import { getSeoPages } from "@/lib/seo/pages";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: absoluteUrl("/"), changeFrequency: "weekly", priority: 1 },
-    { url: absoluteUrl("/products"), changeFrequency: "daily", priority: 0.8 },
-  ];
+export const revalidate = 300;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const pages = await getSeoPages();
+  return [...pages.values()]
+    .filter(page => !page.noIndex)
+    .map(({ path, lastModified }) => ({ url: absoluteUrl(path), lastModified }));
 }

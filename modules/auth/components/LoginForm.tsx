@@ -49,7 +49,7 @@ export function LoginForm() {
       const response = await login(values).unwrap();
       const user = response.data.user;
       dispatch(setSession(user));
-      router.replace(sessionDestination(user.role.key, window.location.search));
+      router.replace(sessionDestination());
     } catch (error) {
       setServerError(
         getApiErrorMessage(error, "Unable to sign in. Please try again."),

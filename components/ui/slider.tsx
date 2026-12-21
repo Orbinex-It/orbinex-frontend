@@ -43,12 +43,12 @@ export function Slider({
       max={max}
       step={step}
       disabled={disabled}
-      onValueChange={(val: any) => {
+      onValueChange={(val) => {
         if (onValueChange) {
           onValueChange(Array.isArray(val) ? val : [val]);
         }
       }}
-      onValueCommitted={(val: any) => {
+      onValueCommitted={(val) => {
         if (onValueCommitted) {
           onValueCommitted(Array.isArray(val) ? val : [val]);
         }

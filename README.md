@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Orbinex IT
 
-## Getting Started
+Next.js App Router frontend for Orbinex IT. The public homepage runs independently of the authentication API.
 
-First, run the development server:
+## Local development
 
-```bash
+Use Node.js 22 or newer and npm. Run these commands from the repository root.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Copy .env.example to .env.local to override defaults. NEXT_PUBLIC_* values are visible to browsers. Keep secrets out of them.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Set NEXT_PUBLIC_SITE_URL to the public origin before building. NEXT_PUBLIC_SITE_NAME, NEXT_PUBLIC_SITE_DESCRIPTION, NEXT_PUBLIC_SITE_LOCALE and NEXT_PUBLIC_OG_IMAGE control metadata. The build downloads Inter from Google Fonts.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Authentication
 
-## Learn More
+/login, /register and /forgot-password require a compatible API at NEXT_PUBLIC_API_URL. Configure the API to accept credentialed requests from the frontend origin. Guest pages verify the session through /auth/me. Successful sign-in returns to the homepage. The API must enforce permissions on every protected request.
 
-To learn more about Next.js, take a look at the following resources:
+## Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- app/ contains routes, layouts, error pages and metadata endpoints.
+- components/ contains UI primitives, shared tables and dialogs, responsive layout, media tools and rich text.
+- modules/ groups authentication, user, role and notification API code by feature.
+- redux/ configures the store, RTK Query and session refresh.
+- lib/, hooks/ and types/ contain shared helpers and contracts.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Validation and production
 
-## Deploy on Vercel
+- npm run lint checks application code and tests.
+- npm run typecheck checks the entire project.
+- npm run typecheck:auth checks authentication separately.
+- npm test runs the session and image processing tests.
+- npm run build creates the production bundle.
+- npm start serves the production build.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## SEO
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set NEXT_PUBLIC_SITE_URL to the canonical origin before building. Next configuration discovers static pages at startup. Restart development or rebuild after adding routes. Use (private) or (auth) for nonpublic routes. Robots directives do not enforce access control.
+
+For each new public page, export generateMetadata and return pageMetadata(path) from lib/seo/pages with the concrete URL path. This sets the canonical URL, social cards and indexing policy.
+
+Optionally set SEO_FEED_URL to a server-accessible JSON endpoint. Return an array of published paths matching existing routes, including concrete URLs for dynamic segments. A sample array follows.
+
+```json
+[{"path":"/","title":"Orbinex IT","description":"Software development and IT solutions","lastModified":"2026-01-01T00:00:00Z"}]
+```
+
+Optional fields include image and noIndex. Feed data and the sitemap are eligible for refresh after five minutes on request. Without a valid feed, the sitemap lists discovered static public pages and metadata uses local defaults. Keep private content outside public routes.
+
+Render <PageJsonLd path="/" /> with the same concrete path as pageMetadata on public pages. It links the WebPage to the site schema and skips pages marked noIndex.

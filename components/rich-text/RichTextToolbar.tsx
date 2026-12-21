@@ -347,7 +347,7 @@ export function RichTextToolbar({
                   }
                 >
                   <Rows3 className="mr-2 size-4 text-muted-foreground" />
-                  <span>Product Specs (4 × 2)</span>
+                  <span>Table (4 × 2)</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() =>
@@ -359,7 +359,7 @@ export function RichTextToolbar({
                   }
                 >
                   <Columns3 className="mr-2 size-4 text-muted-foreground" />
-                  <span>Size Guide (5 × 4)</span>
+                  <span>Table (5 × 4)</span>
                 </DropdownMenuItem>
               </>
             ) : (

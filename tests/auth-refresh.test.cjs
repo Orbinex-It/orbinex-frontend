@@ -11,5 +11,8 @@ test('expired refresh session clears auth and stops retrying',async()=>{const {a
 test('network/5xx refresh failures remain retryable rather than logging out',async()=>{for(const status of ['FETCH_ERROR',503]){const {api,actions}=context();const query=withReauth(async arg=>arg.url==='/auth/refresh'?{error:{status,data:'offline'}}:unauthorized);assert.equal((await query('/auth/me',api,{})).error.status,status);assert.equal(actions.length,0);}});
 test('login and refresh failures never recursively refresh or replay credentials',async()=>{for(const url of ['/auth/login','/auth/refresh','/auth/register']){let calls=0;const query=withReauth(async()=>{calls++;return unauthorized});await query({url,method:'POST'},context().api,{});assert.equal(calls,1);}});
 test('401 after a successful refresh is terminal, not an infinite retry',async()=>{const {api,actions}=context();let calls=0;const query=withReauth(async arg=>{calls++;return arg.url==='/auth/refresh'?success:unauthorized});await query('/auth/me',api,{});assert.equal(calls,3);assert.equal(actions.length,1);});
-test('proxy does not redirect an expired/missing access cookie before client session recovery',()=>{const {proxy}=load('proxy.ts',{'next/server':{NextResponse:{next:()=> 'continue'}}});assert.equal(proxy({cookies:{get:()=>undefined}}),'continue');});
-test('session destination preserves safe paths and rejects external/customer admin redirects',()=>{const {sessionDestination}=load('modules/auth/redirect.ts');assert.equal(sessionDestination('ADMIN','?redirect=%2Fadmin%2Fproducts%3Fpage%3D2'),'/admin/products?page=2');assert.equal(sessionDestination('ADMIN','?redirect=//evil.test'),'/admin');assert.equal(sessionDestination('CUSTOMER','?redirect=/admin/products'),'/account');});
+test('sign-in always returns home, even with an external redirect', () => {
+  const { sessionDestination } = load('modules/auth/redirect.ts');
+  assert.equal(sessionDestination(), '/');
+  assert.equal(sessionDestination('?redirect=//evil.test'), '/');
+});

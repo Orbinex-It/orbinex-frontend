@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -23,7 +23,11 @@ interface RichTextLinkDialogProps {
   onRemove?: () => void;
 }
 
-export function RichTextLinkDialog({
+export function RichTextLinkDialog(props: RichTextLinkDialogProps) {
+  return props.open ? <LinkForm {...props} /> : null;
+}
+
+function LinkForm({
   open,
   onOpenChange,
   initialUrl = "",
@@ -34,14 +38,6 @@ export function RichTextLinkDialog({
   const [url, setUrl] = useState(initialUrl);
   const [openInNewTab, setOpenInNewTab] = useState(initialOpenInNewTab);
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    if (open) {
-      setUrl(initialUrl);
-      setOpenInNewTab(initialOpenInNewTab);
-      setError("");
-    }
-  }, [open, initialUrl, initialOpenInNewTab]);
 
   const handleSubmit = (e?: React.FormEvent) => {
     e?.preventDefault();

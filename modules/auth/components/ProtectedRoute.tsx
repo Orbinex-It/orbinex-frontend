@@ -8,10 +8,10 @@ import { Button } from "@/components/ui/button";
 
 export function ProtectedRoute({
   children,
-  adminOnly = false,
+  requiredPermission,
 }: {
   children: React.ReactNode;
-  adminOnly?: boolean;
+  requiredPermission?: string;
 }) {
   const router = useRouter();
   const { data, error, isLoading, isFetching, refetch } = useMeQuery();
@@ -21,6 +21,7 @@ export function ProtectedRoute({
     error && "status" in error && error.status === 401,
   );
   const user = session.expired || unauthorized ? undefined : data?.data;
+  const denied = !!requiredPermission && !user?.permissions.includes(requiredPermission);
   const ready = !isLoading && !isFetching;
   const unavailable = Boolean(
     error && !("status" in error && error.status === 401),
@@ -30,12 +31,12 @@ export function ProtectedRoute({
     if (!ready || unavailable) return;
     if (!user)
       router.replace(
-        `/login?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`,
+        "/login",
       );
-    else if (adminOnly && user.role.key.toUpperCase() === "CUSTOMER") {
-      router.replace("/account");
+    else if (denied) {
+      router.replace("/");
     }
-  }, [adminOnly, ready, router, user, unavailable]);
+  }, [denied, ready, router, user, unavailable]);
 
   if (!user && ready && unavailable)
     return (
@@ -50,7 +51,7 @@ export function ProtectedRoute({
       </div>
     );
 
-  if (!user || (adminOnly && user.role.key.toUpperCase() === "CUSTOMER")) {
+  if (!user || denied) {
     return (
       <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">
         Loading session...

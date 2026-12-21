@@ -3,7 +3,7 @@ const m={exports:{}};
 new Function('module','exports',ts.transpileModule(fs.readFileSync('components/media/image-crop.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(m,m.exports);
 const {imageFilename,cropImage,IMAGE_PRESETS}=m.exports;
 test('title wins, original name is fallback, timestamp and extension are retained',()=>{
-assert.equal(imageFilename('DSC.jpg','Cotton Shirt','webp',123),'cotton-shirt-123.webp');
+assert.equal(imageFilename('DSC.jpg','Team Photo','webp',123),'team-photo-123.webp');
 assert.equal(imageFilename('Summer Photo.png','  ','png',123),'summer-photo-123.png');
 assert.equal(imageFilename('photo.jpg','বাংলা নাম','webp',123),'বাংলা-নাম-123.webp');
 assert.equal(imageFilename('../../photo.jpg','../ unsafe / title','webp',123),'unsafe-title-123.webp');

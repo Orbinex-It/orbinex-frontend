@@ -1,3 +1,4 @@
+import { routes } from "@/lib/seo/pages";
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo/seo.config";
 
@@ -7,16 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: [
-          "/admin/",
-          "/account/",
-          "/cart/",
-          "/checkout/",
-          "/order-success/",
-          "/login/",
-          "/register/",
-          "/forgot-password/",
-        ],
+        disallow: routes.excluded,
       },
     ],
     sitemap: absoluteUrl("/sitemap.xml"),

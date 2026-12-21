@@ -8,7 +8,7 @@ export interface SmsProviderConfig {
   apiUrl: string | null;
   isActive: boolean;
   isDefault: boolean;
-  settings: Record<string, any> | null;
+  settings: Record<string, unknown> | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -34,8 +34,7 @@ export interface SmsLog {
   recipientPhone: string;
   message: string;
   status: "PENDING" | "SENT" | "FAILED";
-  responsePayload: any;
-  orderId: number | null;
+  responsePayload: unknown;
   createdAt: string;
 }
 
@@ -57,7 +56,7 @@ export interface UpdateSmsProviderInput {
   apiUrl?: string;
   isActive?: boolean;
   isDefault?: boolean;
-  settings?: Record<string, any>;
+  settings?: Record<string, unknown>;
 }
 
 export interface UpdateNotificationTemplateInput {
@@ -72,12 +71,12 @@ export interface UpdateNotificationTemplateInput {
 export interface ProviderBalanceResult {
   balance: string | number;
   currency?: string;
-  raw?: any;
+  raw?: unknown;
 }
 
 export interface SendTestSmsResult {
   success: boolean;
   status: "PENDING" | "SENT" | "FAILED";
   errorMessage?: string;
-  responsePayload?: any;
+  responsePayload?: unknown;
 }

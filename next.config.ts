@@ -1,16 +1,8 @@
+import { discoverPages } from "./lib/seo/routes";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  async redirects() {
-    return [
-      {
-        source: "/track",
-        destination: "/track-order",
-        permanent: true,
-      },
-    ];
-  },
-
+  env: { SEO_ROUTES: JSON.stringify(discoverPages("app")) },
   images: {
     remotePatterns: [
       {

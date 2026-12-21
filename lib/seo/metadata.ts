@@ -32,7 +32,7 @@ export function buildMetadata({
       type: "website",
       images,
     },
-    twitter: { card: images ? "summary_large_image" : "summary", title, description, images },
+    twitter: { card: images ? "summary_large_image" : "summary", title: title || seoConfig.defaultTitle, description, images },
     robots: noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }

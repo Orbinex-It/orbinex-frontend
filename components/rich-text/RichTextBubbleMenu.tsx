@@ -31,10 +31,7 @@ export function RichTextBubbleMenu({
   const bubbleRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!editor || disabled) {
-      setCoords(null);
-      return;
-    }
+    if (!editor || disabled) return;
 
     const updatePosition = () => {
       if (
@@ -64,6 +61,7 @@ export function RichTextBubbleMenu({
       }
     };
 
+    const frame = requestAnimationFrame(updatePosition);
     editor.on("selectionUpdate", updatePosition);
     editor.on("focus", updatePosition);
 
@@ -78,6 +76,7 @@ export function RichTextBubbleMenu({
     editor.on("blur", handleBlur);
 
     return () => {
+      cancelAnimationFrame(frame);
       editor.off("selectionUpdate", updatePosition);
       editor.off("focus", updatePosition);
       editor.off("blur", handleBlur);

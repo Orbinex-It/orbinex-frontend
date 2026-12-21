@@ -18,7 +18,7 @@ export function GuestOnlyRoute({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!initialized || !user || isFetching || error) return;
 
-    router.replace(sessionDestination(user.role.key, window.location.search));
+    router.replace(sessionDestination());
   }, [initialized, router, user, isFetching, error]);
 
   if (unavailable)

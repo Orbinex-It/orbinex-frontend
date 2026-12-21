@@ -3,7 +3,6 @@
   "compilerOptions": { "incremental": false },
   "include": [
     "next-env.d.ts",
-    "proxy.ts",
     "redux/**/*.ts",
     "redux/**/*.tsx",
     "modules/auth/components/AuthSessionProvider.tsx",

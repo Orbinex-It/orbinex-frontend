@@ -118,7 +118,7 @@ export function RichTextEditor({
       Placeholder.configure({
         placeholder:
           placeholder ||
-          "Craft a compelling product description... Highlight key features, craftsmanship, materials, dimensions, and styling ideas.",
+          "Start writing...",
         emptyEditorClass: "is-editor-empty",
       }),
     ],
@@ -130,7 +130,7 @@ export function RichTextEditor({
       attributes: {
         id,
         role: "textbox",
-        "aria-label": "Product description",
+        "aria-label": "Content",
         "aria-multiline": "true",
         class: cn(
           "w-full p-4 sm:p-5 outline-none select-text transition-colors",
@@ -324,9 +324,9 @@ export function RichTextEditor({
           <div className="p-4 sm:p-6">
             <div className="mb-4 flex items-center justify-between border-b pb-3 text-xs text-muted-foreground">
               <span className="flex items-center gap-1.5 font-medium text-foreground">
-                <Sparkles className="size-3.5 text-primary" /> Storefront Preview
+                <Sparkles className="size-3.5 text-primary" /> Preview
               </span>
-              <span>Shows how shoppers will see your product copy</span>
+              <span>Preview your content</span>
             </div>
 
             {value ? (
@@ -338,7 +338,7 @@ export function RichTextEditor({
                   Your description is currently empty
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  Switch back to the "Write" tab to compose your product story, specifications, and details.
+                  Switch to the Write tab to add content.
                 </p>
               </div>
             )}
@@ -474,7 +474,7 @@ export function RichTextEditor({
         <div className="flex items-center justify-between border-b px-4 sm:px-6 py-3 bg-card/60 backdrop-blur-xs">
           <div className="flex items-center gap-2">
             <span className="font-semibold text-sm tracking-tight text-foreground">
-              {imageTitle ? `${imageTitle} — Description` : "Product Description"}
+              {imageTitle ? `${imageTitle} — Description` : "Content"}
             </span>
             <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">
               Focus Mode
