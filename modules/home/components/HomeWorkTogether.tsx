@@ -1,12 +1,81 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
+// Sample values. Replace with verified company figures before publishing.
 const highlights = [
-  { value: "06", label: "Core services" },
-  { value: "05", label: "Project stages" },
-  { value: "02", label: "Mobile platforms" },
-  { value: "01", label: "Team from start to finish" },
+  { value: 50, label: "Projects Completed" },
+  { value: 35, label: "Happy Clients" },
+  { value: 3, label: "Awards" },
+  { value: 5, label: "Years of Experience" },
 ];
+
+const durationMs = 2000;
+
+function Counter({ value }: { value: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let start: number | undefined;
+
+    function tick(now: number) {
+      start ??= now;
+      const progress = Math.min((now - start) / durationMs, 1);
+      setCount(Math.floor(value * (1 - (1 - progress) ** 2)));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    }
+
+    if (!("IntersectionObserver" in window) || motion.matches) {
+      frame = requestAnimationFrame(() => setCount(value));
+      return () => cancelAnimationFrame(frame);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (
+          !entries.some(
+            (entry) => entry.isIntersecting && entry.intersectionRatio >= 0.25,
+          )
+        )
+          return;
+        observer.disconnect();
+        frame = requestAnimationFrame(tick);
+      },
+      { threshold: 0.25 },
+    );
+
+    function finish() {
+      if (!motion.matches) return;
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      setCount(value);
+    }
+
+    observer.observe(element);
+    motion.addEventListener("change", finish);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", finish);
+      cancelAnimationFrame(frame);
+    };
+  }, [value]);
+
+  return (
+    <span ref={ref}>
+      <span aria-hidden="true" data-count="">
+        {count}
+      </span>
+      <span className="sr-only">{value}</span>
+    </span>
+  );
+}
 
 export function HomeWorkTogether() {
   return (
@@ -63,7 +132,7 @@ export function HomeWorkTogether() {
                 className="absolute -top-1.5 -right-1 size-3 rounded-full border-2 border-[#eb420a] bg-white group-hover:bg-[#eb420a] motion-safe:transition-colors sm:size-3.5"
               />
               <span className="text-[clamp(2.4rem,4.35vw,4.5rem)] leading-none font-semibold tracking-[-0.065em] tabular-nums">
-                {value}
+                <Counter value={value} />
               </span>
               <span className="mt-4 min-h-10 text-sm leading-5 text-stone-600 sm:text-base sm:leading-6 sm:min-h-12">
                 {label}
