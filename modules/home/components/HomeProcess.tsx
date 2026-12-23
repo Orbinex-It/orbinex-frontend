@@ -1,541 +1,174 @@
-import {
-  Search,
-  CodeXml,
-  Rocket,
-  Lightbulb,
-  Layers,
-  ShieldCheck,
-} from "lucide-react";
+"use client";
 
-import { Container } from "@/components/layout/Container";
+import { useState } from "react";
+import { Search, ClipboardList, PenLine, CodeXml, Rocket } from "lucide-react";
 import type { HomeData } from "../types";
 
-// Process Icons
-const processIcons = [Search, CodeXml, Rocket, Lightbulb, Layers, ShieldCheck];
+const steps = [
+  {
+    icon: Search,
+    title: "Explore",
+    summary: "We learn how your customers work and where they get stuck.",
+    detail:
+      "We walk through a real customer task with your team and agree on the problem the first release should solve.",
+  },
+  {
+    icon: ClipboardList,
+    title: "Set priorities",
+    summary: "We choose the essential features and map out the first release.",
+    detail:
+      "You get a project plan with milestones, cost estimates and a clear list of what can wait until the next release.",
+  },
+  {
+    icon: PenLine,
+    title: "Prototype",
+    summary: "We turn key screens into a prototype you can try on any device.",
+    detail:
+      "You click through the main tasks on mobile and desktop. We revise the screens together before writing production code.",
+  },
+  {
+    icon: CodeXml,
+    title: "Build & test",
+    summary:
+      "We build in small releases and test each feature as it takes shape.",
+    detail:
+      "We connect your tools, test the main workflows and share a working preview so your team can give feedback.",
+  },
+  {
+    icon: Rocket,
+    title: "Launch & refine",
+    summary: "We go live, monitor performance and plan the next improvements.",
+    detail:
+      "We deploy your product, show your team how to run it and use feedback from the first customers to guide updates.",
+  },
+];
 
 export function HomeProcess({ process }: Pick<HomeData, "process">) {
+  const [active, setActive] = useState(4);
+  const current = steps[active];
+  const ActiveIcon = current.icon;
   return (
     <section
       id="process"
-      className="
-        relative isolate overflow-hidden
-        scroll-mt-20
-        bg-section text-foreground
-        py-16 sm:py-20 lg:py-28
-        transition-colors duration-300
-      "
+      aria-labelledby="process-heading"
+      className="scroll-mt-28 bg-[#f8f9f8] px-4 py-14 text-[#242424] sm:px-[5vw] lg:py-20"
     >
-      {/* =========================
-          BACKGROUND EFFECTS
-      ========================== */}
-
-      {/* Background Grid */}
-      <div
-        aria-hidden="true"
-        className="
-          orbinex-grid
-          pointer-events-none
-          absolute inset-0 -z-10
-        "
-      />
-
-      {/* Center Orange Glow */}
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute
-          left-1/2 top-1/2
-          -z-10 h-80 w-[70%]
-          -translate-x-1/2
-          -translate-y-1/2
-          rounded-full
-          bg-brand-500/10
-          blur-[150px]
-          dark:bg-brand-500/15
-        "
-      />
-
-      {/* Left Ambient Glow */}
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute
-          -left-40 top-0
-          -z-10 size-96
-          rounded-full
-          bg-brand-300/10
-          blur-[140px]
-          dark:bg-brand-600/10
-        "
-      />
-
-      {/* Right Ambient Glow */}
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute
-          -right-40 bottom-0
-          -z-10 size-96
-          rounded-full
-          bg-brand-400/10
-          blur-[140px]
-        "
-      />
-
-      <Container className="max-w-7xl">
-        {/* =========================
-            SECTION HEADER
-        ========================== */}
-
-        <div className="mx-auto max-w-2xl text-center">
-          {/* Section Label */}
-          <div className="flex items-center justify-center gap-3">
-            <span
-              className="
-                h-px w-10
-                bg-linear-to-r
-                from-transparent
-                to-brand-500
-              "
-            />
-
-            <p
-              className="
-                text-xs font-semibold
-                tracking-[0.2em]
-                text-brand-text
-                uppercase sm:text-sm
-              "
-            >
+      <div className="mx-auto max-w-[1240px]">
+        <div className="flex flex-col justify-between gap-4 border-b border-stone-200 pb-7 md:flex-row md:items-center">
+          <div>
+            <p className="text-xs font-semibold tracking-widest uppercase">
+              <span aria-hidden className="mr-2 text-[#eb420a]"></span>
               {process.label}
             </p>
-
-            <span
-              className="
-                h-px w-10
-                bg-linear-to-l
-                from-transparent
-                to-brand-500
-              "
-            />
+            <h2
+              id="process-heading"
+              className="mt-5 text-[clamp(2.15rem,4vw,3.75rem)] leading-none font-semibold tracking-[-0.055em] uppercase"
+            >
+              How we <span className="text-[#eb420a]">work</span>
+            </h2>
           </div>
-
-          {/* Section Heading */}
-          <h2
-            className="
-              mt-4 text-4xl
-              leading-tight font-bold
-              tracking-[-0.045em]
-              text-foreground
-              sm:text-5xl lg:text-6xl
-            "
-          >
-            {process.title}
-
-            <span className="text-brand-500">.</span>
-          </h2>
-
-          {/* Section Description */}
-          <p
-            className="
-              mx-auto mt-5 max-w-xl
-              text-base leading-relaxed
-              text-muted-foreground
-              sm:text-lg
-            "
-          >
-            From the first conversation to product launch, we keep you involved
-            at every step.
+          <p className="max-w-sm text-[15px] leading-relaxed text-stone-600">
+            Follow an Orbinex IT project from the first conversation to the
+            first customer and beyond.
           </p>
         </div>
-
-        {/* =========================
-            PROCESS TIMELINE
-        ========================== */}
-
-        <ol
-          className="
-            relative mx-auto
-            mt-14 max-w-2xl
-            lg:mt-20 lg:flex lg:max-w-none
-          "
-        >
-          {process.steps.map((step, index) => {
-            const Icon = processIcons[index % processIcons.length];
-
-            const isLast = index === process.steps.length - 1;
-
+        <div className="relative my-6 grid gap-2 lg:mt-16 lg:mb-10 lg:grid-cols-5 lg:gap-5 lg:px-2">
+          <svg
+            aria-hidden
+            viewBox="0 0 1000 80"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute bottom-10 hidden h-20 w-full lg:block"
+          >
+            <path
+              d="M0 64 C100 64 100 12 200 12 S300 64 400 64 S500 12 600 12 S700 64 800 64 S900 12 1000 12"
+              stroke="#eb420a"
+              strokeWidth="1.5"
+              fill="none"
+              strokeDasharray="62 4 5 4 5 4 5 4 5 4"
+              pathLength="500"
+            />
+          </svg>
+          {steps.map(({ icon: Icon, title, summary }, i) => {
+            const selected = i === active;
             return (
-              <li
-                key={`${step.title}-${index}`}
-                className="
-                  group relative flex
-                  min-w-0 gap-5
-                  pb-12 last:pb-0
-                  sm:gap-7
-                  lg:flex-1 lg:flex-col
-                  lg:items-center lg:gap-0
-                  lg:pb-0 lg:text-center
-                "
+              <button
+                type="button"
+                key={title}
+                aria-pressed={selected}
+                aria-controls="process-detail"
+                onClick={() => setActive(i)}
+                className={`group relative flex cursor-pointer items-center gap-3 rounded-2xl text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d83803] lg:gap-0 lg:text-center ${i % 2 ? "lg:flex-col-reverse lg:pb-14" : "lg:flex-col lg:pt-14"}`}
               >
-                {/* =========================
-                    CONNECTING LINES
-                ========================== */}
-
-                {!isLast && (
-                  <>
-                    {/* Desktop Horizontal Line */}
-                    <div
-                      aria-hidden="true"
-                      className="
-                        absolute left-1/2 top-10
-                        hidden h-[2px] w-full
-                        overflow-hidden
-                        lg:block
-                      "
-                    >
-                      {/* Gradient Track */}
-                      <div
-                        className="
-                          absolute inset-0
-                          bg-linear-to-r
-                          from-brand-500/30
-                          via-brand-300/60
-                          to-brand-500/30
-                          dark:from-brand-500/40
-                          dark:via-brand-300/60
-                          dark:to-brand-500/40
-                        "
-                      />
-
-                      {/* Travelling Orange Light */}
-                      <div
-                        className="
-                          process-horizontal-light
-                          absolute top-0
-                          h-full w-24
-                          rounded-full
-                          bg-linear-to-r
-                          from-transparent
-                          via-brand-500
-                          to-transparent
-                          dark:via-brand-200
-                        "
-                        style={{
-                          animationDelay: `${index * 1.2}s`,
-                        }}
-                      />
-                    </div>
-
-                    {/* Mobile Vertical Line */}
-                    <div
-                      aria-hidden="true"
-                      className="
-                        absolute top-8 left-8
-                        h-full w-[2px]
-                        overflow-hidden
-                        lg:hidden
-                      "
-                    >
-                      {/* Gradient Track */}
-                      <div
-                        className="
-                          absolute inset-0
-                          bg-linear-to-b
-                          from-brand-500/30
-                          via-brand-300/60
-                          to-brand-500/30
-                          dark:from-brand-500/40
-                          dark:via-brand-300/60
-                          dark:to-brand-500/40
-                        "
-                      />
-
-                      {/* Travelling Orange Light */}
-                      <div
-                        className="
-                          process-vertical-light
-                          absolute left-0
-                          h-16 w-full
-                          rounded-full
-                          bg-linear-to-b
-                          from-transparent
-                          via-brand-500
-                          to-transparent
-                          dark:via-brand-200
-                        "
-                        style={{
-                          animationDelay: `${index * 1.2}s`,
-                        }}
-                      />
-                    </div>
-                  </>
-                )}
-
-                {/* =========================
-                    PROCESS ICON
-                ========================== */}
-
-                <div
-                  className="
-                    relative z-10
-                    flex size-16 shrink-0
-                    items-center justify-center
-                    lg:size-20
-                  "
+                <span
+                  className={`z-10 grid size-9 shrink-0 place-items-center rounded-full border text-sm font-medium motion-safe:transition-all ${selected ? "border-[#eb420a] bg-[#eb420a] text-white shadow-[0_0_0_4px_#fddacb,0_0_20px_#eb420a55]" : "border-stone-300 bg-white text-stone-500 group-hover:border-[#eb420a]"}`}
                 >
-                  {/* Icon Background Glow */}
-                  <div
-                    aria-hidden="true"
-                    className="
-                      absolute inset-0
-                      rounded-full
-                      bg-brand-500/20
-                      opacity-50 blur-xl
-                      transition-all duration-500
-                      group-hover:opacity-100
-                      motion-safe:group-hover:scale-125
-                    "
-                  />
-
-                  {/* Outer Circle */}
-                  <div
-                    className="
-                      relative flex size-full
-                      items-center justify-center
-                      rounded-full
-                      border border-brand-500/30
-                      bg-card
-                      shadow-[var(--card-shadow)]
-                      transition-all duration-500
-                      group-hover:border-brand-500
-                      group-hover:shadow-[0_0_35px_rgba(235,66,10,0.3)]
-                      motion-safe:group-hover:scale-110
-                    "
-                  >
-                    {/* Inner Circle */}
-                    <div
-                      className="
-                        flex size-12
-                        items-center justify-center
-                        rounded-full
-                        bg-brand-500/10
-                        text-brand-text
-                        transition-all duration-500
-                        group-hover:bg-brand-500
-                        group-hover:text-brand-950
-                        lg:size-16
-                        dark:bg-brand-500/15
-                        dark:text-brand-300
-                        dark:group-hover:bg-brand-500
-                        dark:group-hover:text-brand-950
-                      "
-                    >
-                      <Icon
-                        aria-hidden="true"
-                        strokeWidth={1.7}
-                        className="
-                          size-6 lg:size-8
-                          transition-transform duration-500
-                          motion-safe:group-hover:-rotate-6
-                          motion-safe:group-hover:scale-110
-                        "
-                      />
-                    </div>
-                  </div>
-
-                  {/* Animated Status Dot */}
+                  0{i + 1}
+                </span>
+                <span
+                  aria-hidden
+                  className={`hidden h-10 w-px lg:block ${selected ? "bg-[#f69c7e]" : "bg-stone-300"}`}
+                />
+                <span
+                  className={`flex w-full flex-1 items-center gap-3 rounded-2xl border p-3 shadow-[0_5px_20px_#00000008] motion-safe:transition-all motion-safe:duration-300 lg:min-h-[210px] lg:flex-col lg:justify-center lg:gap-2 lg:px-4 lg:py-5 ${selected ? "border-[#eb420a] bg-white" : "border-stone-200 bg-[#fcfcfc] group-hover:border-[#f69c7e]"}`}
+                >
                   <span
-                    aria-hidden="true"
-                    className="
-                      absolute top-1 right-1
-                      flex size-2.5
-                      lg:top-1.5 lg:right-1.5
-                    "
+                    className={`grid size-10 shrink-0 place-items-center rounded-xl motion-safe:transition-colors lg:mb-2 lg:size-12 ${selected ? "bg-[#eb420a] text-white" : "bg-[#f2f3f4] text-[#d83803]"}`}
                   >
-                    <span
-                      className="
-                        absolute inline-flex
-                        size-full rounded-full
-                        bg-brand-500
-                        opacity-60
-                        motion-safe:animate-ping
-                      "
-                    />
-
-                    <span
-                      className="
-                        relative inline-flex
-                        size-2.5 rounded-full
-                        bg-brand-500
-                        shadow-[0_0_10px_rgba(235,66,10,0.6)]
-                        dark:bg-brand-300
-                      "
-                    />
+                    <Icon aria-hidden size={21} />
                   </span>
-                </div>
-
-                {/* =========================
-                    PROCESS CONTENT
-                ========================== */}
-
-                <div className="min-w-0 pt-1 lg:mt-8 lg:px-5 lg:pt-0">
-                  {/* Step Number */}
-                  <div className="inline-flex items-center gap-2">
-                    <span
-                      aria-hidden="true"
-                      className="
-                        hidden h-px w-5
-                        bg-brand-500/40
-                        lg:block
-                      "
-                    />
-
-                    <p
-                      className="
-                        font-mono text-xs
-                        font-semibold
-                        tracking-[0.18em]
-                        text-brand-text
-                        uppercase
-                      "
-                    >
-                      Step {String(index + 1).padStart(2, "0")}
-                    </p>
-
-                    <span
-                      aria-hidden="true"
-                      className="
-                        h-px w-5
-                        bg-brand-500/40
-                      "
-                    />
-                  </div>
-
-                  {/* Step Title */}
-                  <h3
-                    className="
-                      mt-3 text-xl
-                      font-semibold
-                      tracking-tight
-                      text-foreground
-                      transition-colors duration-300
-                      sm:text-2xl
-                    "
-                  >
-                    {step.title}
-                  </h3>
-
-                  {/* Step Description */}
-                  <p
-                    className="
-                      mt-3 max-w-md
-                      text-sm leading-7
-                      text-muted-foreground
-                      sm:text-base
-                      lg:mx-auto lg:max-w-xs
-                    "
-                  >
-                    {step.description}
-                  </p>
-                </div>
-              </li>
+                  <span className="text-base font-semibold tracking-tight">
+                    {title}
+                  </span>
+                  <span className="hidden text-sm leading-relaxed text-stone-600 lg:block">
+                    {summary}
+                  </span>
+                </span>
+              </button>
             );
           })}
-        </ol>
-      </Container>
-
-      {/* Bottom Divider */}
-      <div
-        aria-hidden="true"
-        className="
-          orbinex-divider
-          absolute inset-x-0 bottom-0
-          mx-auto max-w-7xl
-        "
-      />
-
-      {/* =========================
-          TIMELINE ANIMATION CSS
-      ========================== */}
-
-      <style>
-        {`
-          /* Desktop Horizontal Animation */
-
-          .process-horizontal-light {
-            animation:
-              processHorizontalLight
-              4s ease-in-out infinite;
-
-            opacity: 0;
-          }
-
-          /* Mobile Vertical Animation */
-
-          .process-vertical-light {
-            animation:
-              processVerticalLight
-              4s ease-in-out infinite;
-
-            opacity: 0;
-          }
-
-          /* Horizontal Travelling Light */
-
-          @keyframes processHorizontalLight {
-            0% {
-              left: -100px;
-              opacity: 0;
-            }
-
-            20% {
-              opacity: 1;
-            }
-
-            80% {
-              opacity: 1;
-            }
-
-            100% {
-              left: 100%;
-              opacity: 0;
-            }
-          }
-
-          /* Vertical Travelling Light */
-
-          @keyframes processVerticalLight {
-            0% {
-              top: -70px;
-              opacity: 0;
-            }
-
-            20% {
-              opacity: 1;
-            }
-
-            80% {
-              opacity: 1;
-            }
-
-            100% {
-              top: 100%;
-              opacity: 0;
-            }
-          }
-
-          /* Accessibility */
-
-          @media (prefers-reduced-motion: reduce) {
-            .process-horizontal-light,
-            .process-vertical-light {
-              animation: none;
-              opacity: 0;
-            }
-          }
-        `}
-      </style>
+        </div>
+        <div className="flex flex-col gap-3 rounded-3xl border border-stone-200 bg-white/75 p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-8">
+          <div
+            id="process-detail"
+            aria-live="polite"
+            aria-atomic="true"
+            className="flex flex-1 items-start gap-4 sm:items-center sm:gap-6"
+          >
+            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#eb420a] text-white sm:size-14">
+              <ActiveIcon aria-hidden size={25} />
+            </span>
+            <div>
+              <p className="flex items-center gap-3 text-xs font-semibold tracking-widest text-[#bc3506] uppercase">
+                Step 0{active + 1}
+                <span className="h-px w-7 bg-stone-200" />
+              </p>
+              <h3 className="mt-2 text-xl font-semibold tracking-tight">
+                {current.title}
+              </h3>
+              <p className="mt-1 max-w-3xl text-sm leading-relaxed text-stone-600 sm:text-base">
+                {current.detail}
+              </p>
+            </div>
+          </div>
+          <div className="flex justify-center">
+            {steps.map(({ title }, i) => (
+              <button
+                type="button"
+                key={title}
+                onClick={() => setActive(i)}
+                aria-label={title}
+                aria-pressed={i === active}
+                aria-controls="process-detail"
+                className="grid h-10 min-w-7 cursor-pointer place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-[#d83803]"
+              >
+                <span
+                  className={`h-2.5 rounded-full motion-safe:transition-all ${i === active ? "w-8 bg-[#eb420a]" : "w-2.5 bg-stone-300"}`}
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
