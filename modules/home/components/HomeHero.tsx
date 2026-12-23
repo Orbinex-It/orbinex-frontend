@@ -1,31 +1,95 @@
+import {
+  FaFacebookF,
+  FaLinkedinIn,
+  FaThreads,
+  FaBehance,
+  FaDribbble,
+} from "react-icons/fa6";
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { Container } from "@/components/layout/Container";
+import Link from "next/link";
 import type { HomeData } from "../types";
+import styles from "./HomeHero.module.css";
+
+const photos = ["outer", "inner", "center", "right", "far-right"];
+const socials = [
+  { name: "Facebook", Icon: FaFacebookF, href: "" },
+  { name: "LinkedIn", Icon: FaLinkedinIn, href: "" },
+  { name: "Threads", Icon: FaThreads, href: "" },
+  { name: "Behance", Icon: FaBehance, href: "" },
+  { name: "Dribbble", Icon: FaDribbble, href: "" },
+];
 
 export function HomeHero({ hero }: Pick<HomeData, "hero">) {
   return (
-    <section className="bg-[radial-gradient(ellipse_at_78%_60%,#e1e3ff,transparent_48%),linear-gradient(110deg,#fafbff,#f3f3ff)]">
-      <Container className="grid max-w-7xl items-center gap-6 py-12 sm:py-16 lg:grid-cols-[1.15fr_1fr]">
-        <div>
-          <p className="flex items-center gap-2 text-xs font-semibold tracking-wide text-indigo-700 sm:text-sm">
-            <span className="h-px w-7 bg-current" />{hero.label}
-          </p>
-          <h1 className="mt-6 text-[clamp(2.1rem,8.9vw,4.5rem)] leading-[1.08] font-semibold tracking-[-0.065em] lg:text-[clamp(3.25rem,5.15vw,4.5rem)]">
-            {hero.title} <span className="block text-indigo-600">{hero.highlight}</span>
-          </h1>
-          <p className="mt-6 max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">{hero.description}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-5 text-sm font-semibold">
-            <a href="#contact" className="flex items-center gap-2 rounded-full bg-indigo-600 px-6 py-4 text-white shadow-lg shadow-indigo-200 hover:bg-indigo-700">
-              {hero.primary}<ArrowUpRight aria-hidden size={18} />
-            </a>
-            <a href="#services" className="flex items-center gap-2 hover:text-indigo-700">
-              {hero.secondary}<ArrowDown aria-hidden size={16} />
-            </a>
-          </div>
+    <section
+      className={`${styles.hero} relative isolate overflow-hidden bg-white px-4 text-center`}
+    >
+      <div
+        aria-hidden
+        className="orbinex-grid pointer-events-none absolute inset-0 -z-10"
+      />
+
+      <h1 className="font-normal tracking-[-0.065em] text-[#222]">
+        WE BUILD SOFTWARE
+      </h1>
+
+      <div className={styles.stage}>
+        <div className={styles.deck}>
+          {/* <div aria-hidden className={styles.word}>
+            ORBINEX IT
+          </div> */}
+          {photos.map((name, i) => (
+            <div key={name} className={`${styles.shot} ${styles[`shot${i}`]}`}>
+              <Image
+                src={`/images/hero/${name}.png`}
+                alt=""
+                fill
+                priority={i === 2}
+                sizes="(max-width: 640px) 55vw, (max-width: 1440px) 32vw, 440px"
+                className="object-cover"
+              />
+              {i === 2 && (
+                <Link href="/projects" className={styles.caption}>
+                  <strong>Orbit One ↗</strong>
+                  <small>Concept · Mobile design</small>
+                </Link>
+              )}
+            </div>
+          ))}
         </div>
-        <Image src="/orbit.svg" alt="" width={600} height={520} priority className="mx-auto w-full max-w-sm lg:max-w-none" />
-      </Container>
+      </div>
+      <p className={styles.copy}>{hero.description}</p>
+      <div
+        className={`${styles.actions} flex flex-wrap items-center justify-center`}
+      >
+        <Link className="orbinex-button" href="/contact">
+          {hero.primary} ↗
+        </Link>
+        <Link className="font-medium hover:text-brand-text" href="/services">
+          {hero.secondary} →
+        </Link>
+      </div>
+
+      <ul aria-label="Social media" className={styles.socials}>
+        {socials.map(({ name, Icon, href }) => (
+          <li key={name}>
+            {href ? (
+              <a
+                href={href}
+                aria-label={name}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon aria-hidden size={17} />
+              </a>
+            ) : (
+              <span role="img" aria-label={name}>
+                <Icon aria-hidden size={17} />
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

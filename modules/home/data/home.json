@@ -1,11 +1,11 @@
 {
   "hero": {
-    "label": "Software development & IT solutions",
-    "title": "Custom software",
-    "highlight": "built around you.",
-    "description": "We design, build and maintain web and mobile apps that fit the way your business works.",
-    "primary": "Start a project",
-    "secondary": "Explore services"
+    "label": "Software Development & IT Solutions",
+    "title": "We build digital products that move businesses",
+    "highlight": "forward.",
+    "description": "Orbinex IT helps startups and businesses turn ambitious ideas into scalable websites, mobile apps and custom software.",
+    "primary": "Start a Project",
+    "secondary": "Explore Services"
   },
   "services": {
     "label": "What we do",
@@ -13,18 +13,33 @@
     "items": [
       {
         "icon": "web",
-        "title": "Web development",
+        "title": "Web Development",
         "description": "From company websites to internal dashboards, we build responsive web applications for your team and customers."
       },
       {
         "icon": "mobile",
-        "title": "Mobile apps",
+        "title": "Mobile Apps",
         "description": "We turn your product idea into an iOS or Android app, from the first prototype through store submission."
       },
       {
         "icon": "systems",
-        "title": "Software integration",
+        "title": "Software Integration",
         "description": "We connect the tools you already use through APIs, so your team spends less time moving data by hand."
+      },
+      {
+        "icon": "design",
+        "title": "UI/UX Design",
+        "description": "We design intuitive interfaces, interactive prototypes and consistent design systems that make your products easier to use."
+      },
+      {
+        "icon": "ecommerce",
+        "title": "E-Commerce Development",
+        "description": "We build online stores with secure payments, inventory management and seamless shopping experiences across devices."
+      },
+      {
+        "icon": "ai",
+        "title": "AI & Automation",
+        "description": "We build AI-powered assistants and automated workflows that reduce repetitive tasks and help your team work more efficiently."
       }
     ]
   },
