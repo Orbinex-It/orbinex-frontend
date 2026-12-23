@@ -1,0 +1,271 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: calc(100svh - var(--ox-header-height, 104px));
+  min-height: min-content;
+  padding-block: clamp(6px, 2svh, 28px);
+  gap: clamp(9px, 2svh, 24px);
+}
+.hero > * {
+  flex-shrink: 0;
+}
+.hero h1 {
+  font-size: min(7.3vw, 14svh, 144px);
+  line-height: 1;
+  margin: 0;
+}
+.hero h1 span {
+  color: #eb420a;
+}
+.copy {
+  max-width: 54ch;
+  font-size: clamp(15px, 2.3svh, 20px);
+  line-height: 1.4;
+  color: #403733;
+  text-wrap: balance;
+  margin: 0;
+}
+.actions {
+  gap: 8px 16px;
+  font-size: 14px;
+}
+.stage {
+  flex: 0 1 47svh;
+  min-height: 150px;
+  width: 100%;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  grid-template-columns: 100%;
+}
+.deck {
+  position: relative;
+  width: min(100%, 64vw, 1200px, calc(260cqh - 36px));
+  aspect-ratio: 2.6;
+  container-type: inline-size;
+}
+.word {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 21cqw;
+  font-weight: 600;
+  letter-spacing: -0.07em;
+  white-space: nowrap;
+  color: #f0eeed;
+  z-index: 2;
+}
+.shot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: clamp(12px, 2vw, 28px);
+  overflow: hidden;
+  background: #fff4f0;
+}
+.shot0,
+.shot4 {
+  width: 32%;
+  height: 83%;
+  opacity: 0.63;
+}
+.shot0 {
+  left: 16%;
+}
+.shot4 {
+  left: 84%;
+}
+.shot1,
+.shot3 {
+  width: 36%;
+  height: 90%;
+  z-index: 3;
+}
+.shot1 {
+  left: 32%;
+}
+.shot3 {
+  left: 68%;
+}
+.shot3 img {
+  transform: scaleX(-1);
+}
+.shot2 {
+  width: 40%;
+  height: 100%;
+  z-index: 4;
+  box-shadow: 0 14px 32px #42110018;
+}
+.caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 6%;
+  color: white;
+  background: linear-gradient(transparent 50%, #100500df);
+}
+.caption strong {
+  font-size: clamp(16px, 2.6cqw, 32px);
+  font-weight: 600;
+}
+.caption small {
+  font-size: clamp(11px, 1.3cqw, 16px);
+}
+.caption:focus-visible {
+  outline-offset: -5px;
+}
+.word {
+  background: linear-gradient(
+    110deg,
+    #eeeae8 20%,
+    #ffcfbd 40%,
+    #f69c7e 50%,
+    #ffe0d5 60%,
+    #eeeae8 80%
+  );
+  background-size: 260% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: ox-color 8s ease-in-out infinite alternate;
+  transition: filter 0.35s;
+}
+.word:hover {
+  filter: saturate(1.6);
+}
+@keyframes ox-color {
+  to {
+    background-position: 100% 50%;
+  }
+}
+@keyframes ox-float {
+  from {
+    translate: 0 -5px;
+  }
+  to {
+    translate: 0 5px;
+  }
+}
+.shot {
+  animation: ox-float 4s ease-in-out infinite alternate;
+}
+.shot1 {
+  animation-delay: -2.2s;
+}
+.shot2 {
+  animation-delay: -4s;
+  animation-duration: 5s;
+}
+.shot3 {
+  animation-delay: -6s;
+}
+.shot4 {
+  animation-delay: -1s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot,
+  .word {
+    animation: none;
+  }
+}
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto;
+}
+.socials :is(a, span) {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: #737373;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+}
+.socials :is(a, span):is(:hover, :focus-visible) {
+  color: #d83803;
+  border-color: #eb420a;
+  background: #fff4f0;
+}
+@media (min-width: 1024px) {
+  .socials {
+    position: absolute;
+    left: 3%;
+    top: 48%;
+    transform: translateY(-50%);
+    flex-direction: column;
+    z-index: 8;
+    margin: 0;
+  }
+}
+@media (max-width: 1023px) {
+  .deck {
+    width: min(95%, calc(260cqh - 36px));
+  }
+  .stage {
+    flex-basis: min(40vw, 43svh);
+  }
+}
+@media (max-height: 650px) {
+  .hero {
+    gap: 8px;
+    padding-block: 6px;
+  }
+  .copy {
+    font-size: 14px;
+  }
+  .socials :is(a, span) {
+    width: 30px;
+    height: 30px;
+  }
+}
+@media (max-width: 639px) {
+  .hero {
+    height: calc(100svh - var(--ox-header-height, 84px));
+  }
+  .actions,
+  .actions a {
+    font-size: 13px;
+  }
+  .actions :global(.orbinex-button) {
+    padding: 10px 14px;
+    min-height: 40px;
+  }
+  .stage {
+    flex-basis: 60vw;
+    min-height: 134px;
+  }
+  .copy {
+    font-size: 14px;
+  }
+
+  .hero h1 {
+    font-size: min(14vw, 8svh);
+  }
+  .deck {
+    width: min(93%, calc(160cqh - 22px));
+    aspect-ratio: 1.6;
+  }
+  .shot2 {
+    width: 60%;
+  }
+  .shot1 {
+    left: 27%;
+  }
+  .shot3 {
+    left: 73%;
+  }
+}
