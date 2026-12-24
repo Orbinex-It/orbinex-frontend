@@ -1,13 +1,14 @@
 import { TeamHero } from "@/modules/team/components/TeamHero";
-import TeamJoin from "@/modules/team/components/TeamJoin";
 import { TeamLeadership } from "@/modules/team/components/TeamLeadership";
-import TeamLife from "@/modules/team/components/TeamLife";
 import { TeamMembers } from "@/modules/team/components/TeamMembers";
+import { TeamLife } from "@/modules/team/components/TeamLife";
+import { TeamJoin } from "@/modules/team/components/TeamJoin";
+import { TeamWorkTogether } from "@/modules/team/components/TeamWorkTogether";
 
 export const metadata = {
   title: "Our Team",
   description:
-    "Meet the designers, developers and testers behind Orbinex IT in Dhaka.",
+    "Meet the creative minds and talented professionals behind Orbinex IT.",
 };
 
 export default function TeamPage() {
@@ -18,6 +19,7 @@ export default function TeamPage() {
       <TeamMembers />
       <TeamLife />
       <TeamJoin />
+      <TeamWorkTogether />
     </>
   );
 }
