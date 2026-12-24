@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import { useState, useEffect } from "react";
 import {
@@ -67,7 +68,9 @@ export function ProjectsHero() {
           </div>
         </div>
         <div className="min-w-0">
-          <div
+          <Link
+            href={`/projects/${project.id}`}
+            aria-label={project.name}
             className={`group relative isolate grid aspect-[1.27] place-items-center overflow-hidden rounded-[1.75rem] [container-type:inline-size] ${project.id === "ledger" ? "bg-linear-to-br from-[#FFE8D9] via-[#FFAC80] to-[#EB420A]" : "bg-linear-to-br from-[#F1EBD9] to-[#91A58B]"}`}
           >
             <div
@@ -181,11 +184,11 @@ export function ProjectsHero() {
                 {project.note} {project.id === "ledger" && project.count}
               </div>
             </div>
-          </div>
+          </Link>
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
             <div aria-live="polite">
               <h2 className="text-xl font-semibold tracking-tight">
-                {project.name}
+                <Link href={`/projects/${project.id}`}>{project.name} ↗</Link>
               </h2>
               <p className="text-sm text-neutral-600">{project.category}</p>
             </div>
