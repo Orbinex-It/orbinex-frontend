@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 export default function ProjectsPage() {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen py-2">
@@ -43,5 +44,17 @@ export default function ProjectsPage() {
         </div>
       </div>
     </div>
+=======
+import { ProjectsHero } from "@/modules/projects/components/ProjectsHero";
+import { projectsMetadata } from "@/modules/projects/data/projects";
+
+export const metadata = projectsMetadata;
+
+export default function ProjectsPage() {
+  return (
+    <>
+      <ProjectsHero />
+    </>
+>>>>>>> c2ca048 (projects and contact page design)
   );
 }

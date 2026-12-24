@@ -481,3 +481,14 @@ export const servicesFAQ = {
     },
   ],
 } as const;
+
+export const servicesWorkTogether = {
+  label: "Let’s work together",
+  title: "What’s your",
+  accent: "next project?",
+  description:
+    "Tell us who it’s for and what you want to improve. We’ll help you decide what to build first and outline the cost and timeline.",
+  action: { label: "Start a project", href: "/contact" },
+  email: "orbinexit19@gmail.com",
+  phone: "+880 1613 543559",
+} as const;
