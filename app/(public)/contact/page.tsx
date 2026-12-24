@@ -1,12 +1,25 @@
-export default function TeamPage() {
+import { ContactHero } from "@/modules/contact/components/ContactHero";
+import { ContactForm } from "@/modules/contact/components/ContactForm";
+import { ContactLocation } from "@/modules/contact/components/ContactLocation";
+import { ContactNextSteps } from "@/modules/contact/components/ContactNextSteps";
+import { ContactFAQ } from "@/modules/contact/components/ContactFAQ";
+import { contactMetadata } from "@/modules/contact/data/contact";
+
+export const metadata = contactMetadata;
+
+export default function ContactPage() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen py-2">
-      <h1 className="text-4xl font-bold mb-4">Contact Us</h1>
-      <p className="text-lg mb-8">
-        We would love to hear from you! Please fill out the form below and we
-        will get back to you as soon as possible.
-      </p>
-      <form className="w-full max-w-lg bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4"></form>
-    </div>
+    <>
+      <div className="bg-linear-to-b from-white to-[#FFF4F0] text-neutral-950">
+        <div className="mx-auto grid max-w-7xl items-start gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:py-20">
+          <ContactHero />
+          <ContactForm />
+        </div>
+      </div>
+
+      <ContactLocation />
+      <ContactNextSteps />
+      <ContactFAQ />
+    </>
   );
 }

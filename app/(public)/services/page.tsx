@@ -7,6 +7,7 @@ import { ServicesTechnologies } from "@/modules/services/components/ServicesTech
 import { servicesMetadata } from "@/modules/services/data/services";
 import { ServicesTestimonials } from "@/modules/services/components/ServicesTestimonials";
 import { ServicesFAQ } from "@/modules/services/components/ServicesFAQ";
+import { ServicesWorkTogether } from "@/modules/services/components/ServicesWorkTogether";
 
 export const metadata = servicesMetadata;
 
@@ -21,6 +22,7 @@ export default function ServicesPage() {
       <ServicesTechnologies />
       <ServicesTestimonials />
       <ServicesFAQ />
+      <ServicesWorkTogether />
     </>
   );
 }
