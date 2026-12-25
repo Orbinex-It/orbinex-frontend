@@ -1,18 +1,8 @@
 import { ArrowUpRight, Send } from "lucide-react";
+import { teamJoin as data, teamContact } from "../data/team";
 
-const email = "orbinexit19@gmail.com";
-const subject = "Orbinex IT application — [Role] — [Your name]";
-const body = [
-  "Hello Orbinex IT,",
-  "",
-  "I’m interested in working with your team as a ...",
-  "A project I’m proud of and what I contributed:",
-  "Portfolio or CV link:",
-  "",
-  "Best,",
-  "[Your name]",
-].join("\r\n");
-
+const { email } = teamContact;
+const { subject, body } = data;
 const applyLink = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
 export function TeamJoin() {
@@ -25,27 +15,25 @@ export function TeamJoin() {
       <div className="group relative isolate grid items-center gap-10 overflow-hidden rounded-[2rem] border border-[#F6AF98]/50 bg-linear-to-br from-white via-[#FFF4F0] to-[#F6AF98] px-6 py-10 sm:p-12 lg:grid-cols-[1.3fr_1fr] lg:p-16">
         <div className="min-w-0">
           <p className="text-xs font-semibold tracking-[0.16em] text-neutral-800 uppercase">
-            <span aria-hidden className="mr-2 text-[#D83803]"></span>
-            Join our team
+            {data.label}
           </p>
           <h2
             id="join-title"
             className="mt-5 text-[clamp(2.4rem,5vw,4.75rem)] leading-[1.04] font-semibold tracking-[-0.06em] text-neutral-950"
           >
-            What would you
+            {data.title}
             <br />
-            <span className="text-[#EB420A]">build with us?</span>
+            <span className="text-[#EB420A]">{data.accent}</span>
           </h2>
           <p className="mt-6 max-w-md text-base leading-7 text-neutral-700">
-            Tell us about a project you’re proud of, the part you played, and
-            what you’d like to work on next at Orbinex IT.
+            {data.description}
           </p>
           <a
             href={applyLink}
             className="group/apply mt-8 inline-flex items-center gap-1 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D83803]"
           >
             <span className="grid h-13 place-items-center rounded-full bg-[#D83803] px-7 font-semibold text-white transition-colors group-hover/apply:bg-[#A82902]">
-              Apply Now
+              {data.button}
             </span>
             <span className="grid size-13 place-items-center rounded-full bg-[#D83803] text-white transition-colors group-hover/apply:bg-[#A82902]">
               <ArrowUpRight
@@ -55,7 +43,7 @@ export function TeamJoin() {
             </span>
           </a>
           <p className="mt-5 text-sm leading-6 text-neutral-600">
-            Send your CV or portfolio to{" "}
+            {data.prompt}{" "}
             <a
               href={applyLink}
               className="font-medium text-neutral-900 underline decoration-[#F69C7E] underline-offset-4 hover:decoration-[#EB420A] [overflow-wrap:anywhere]"
@@ -89,10 +77,10 @@ export function TeamJoin() {
             <Send strokeWidth={1.5} className="size-1/2" />
           </div>
           <span className="absolute top-[9%] left-0 -rotate-12 rounded-full border border-white bg-white/85 px-4 py-2 text-xs font-semibold text-neutral-800 shadow-sm sm:text-sm">
-            Your ideas
+            {data.tagOne}
           </span>
           <span className="absolute right-0 bottom-[9%] rotate-12 rounded-full border border-white bg-white/85 px-4 py-2 text-xs font-semibold text-neutral-800 shadow-sm sm:text-sm">
-            Our next project
+            {data.tagTwo}
           </span>
         </div>
       </div>

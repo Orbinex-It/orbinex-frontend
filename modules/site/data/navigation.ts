@@ -1,12 +1,16 @@
-export const navigationLinks = [
-  ["Home", "/"],
-  ["Services", "/services"],
-  ["Projects", "/projects"],
-  ["Team", "/team"],
-  ["About Us", "/about"],
-  ["Contact Us", "/contact"],
-] as const;
+// Change labels, paths or display order here.
+export const pages = {
+  home: { label: "Home", href: "/" },
+  services: { label: "Services", href: "/services" },
+  projects: { label: "Projects", href: "/projects" },
+  team: { label: "Team", href: "/team" },
+  about: { label: "About Us", href: "/about" },
+  contact: { label: "Contact Us", href: "/contact" },
+} as const;
 
+export const navigationLinks = Object.values(pages).map(
+  ({ label, href }) => [label, href] as const,
+);
 export const office = {
   email: "orbinexit19@gmail.com",
   phone: "01613543559",

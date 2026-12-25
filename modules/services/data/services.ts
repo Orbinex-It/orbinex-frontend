@@ -492,3 +492,51 @@ export const servicesWorkTogether = {
   email: "orbinexit19@gmail.com",
   phone: "+880 1613 543559",
 } as const;
+
+export const serviceDetails = {
+  label: "Orbinex IT / Services",
+  tools: "Technology options",
+  brief: "What to send us",
+  next: "Next service",
+  items: {
+    "web-development": {
+      tools: ["Next.js", "TypeScript", "Tailwind CSS"],
+      brief:
+        "Share your current URL, the pages you need and the action you want visitors to take.",
+    },
+    "mobile-apps": {
+      tools: ["Flutter", "React Native", "Firebase"],
+      brief:
+        "Tell us who will use the app, which phones they use and the first task they need to complete.",
+    },
+    "software-integration": {
+      tools: ["Node.js", "PostgreSQL", "REST APIs"],
+      brief:
+        "List the tools you use and walk us through one task your team repeats every day.",
+    },
+    "ui-ux-design": {
+      tools: ["Figma", "FigJam", "Storybook"],
+      brief:
+        "Share a screen or sketch and describe where users hesitate or leave the flow.",
+    },
+    "e-commerce": {
+      tools: ["Shopify", "WooCommerce", "Next.js"],
+      brief:
+        "Tell us about your catalogue, delivery areas and preferred payment methods.",
+    },
+    "ai-automation": {
+      tools: ["Python", "FastAPI", "n8n"],
+      brief:
+        "Describe one repetitive task, share a fictional example and identify the decisions your team must approve.",
+    },
+  },
+} satisfies {
+  label: string;
+  tools: string;
+  brief: string;
+  next: string;
+  items: Record<
+    (typeof servicesOverview.items)[number]["slug"],
+    { tools: string[]; brief: string }
+  >;
+};

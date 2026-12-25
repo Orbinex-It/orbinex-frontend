@@ -2,35 +2,21 @@
 
 import Image from "next/image";
 import { Plus } from "lucide-react";
+import { teamLeadership as data } from "../data/team";
 import { useEffect, useId, useRef, useState } from "react";
 
-// Demo profiles. Replace the names, roles, bios and photos before publishing.
-// For local photos, use a path like "/images/team/leadership/ceo.png".
-const leaders = [
-  {
-    name: "Arif Hasan",
-    role: "Founder & CEO",
-    photo: "/images/team/leadership/ceo.png",
-    bio: "Arif works with clients to define the problem, set priorities and agree on what a successful first release looks like.",
-  },
-  {
-    name: "Sara Ahmed",
-    role: "Head of Product Design",
-    photo: "/images/team/leadership/design.png",
-    bio: "Sara leads user research and prototyping. She watches people try early designs and helps the team simplify the steps that slow them down.",
-  },
-  {
-    name: "Rayhan Karim",
-    role: "Chief Technology Officer",
-    photo: "/images/team/leadership/cto.png",
-    bio: "Rayhan guides engineering decisions, reviews critical changes and helps developers keep each release reliable as the product grows.",
-  },
-];
+const { leaders } = data;
+const portraitZoom: Record<string, number> = {
+  "/images/team/leadership/ceo.png": 1.17,
+  "/images/team/leadership/design.png": 1.17,
+  "/images/team/leadership/cto.png": 1.17,
+};
 
 function Profile({ leader }: { leader: (typeof leaders)[number] }) {
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
   const id = useId();
+  const zoom = portraitZoom[leader.photo] ?? 1.17;
 
   return (
     <li>
@@ -79,7 +65,8 @@ function Profile({ leader }: { leader: (typeof leaders)[number] }) {
               fill
               sizes="(min-width: 1400px) 400px, (min-width: 768px) 30vw, 92vw"
               onError={() => setFailed(true)}
-              className="object-cover object-top origin-bottom drop-shadow-[0_8px_12px_#751d001f] md:grayscale md:group-hover:grayscale-0 md:group-focus-within:grayscale-0 motion-safe:transition-all motion-safe:duration-700 motion-safe:group-hover:scale-[1.035]"
+              style={{ transformOrigin: "50% 6%", transform: `scale(${zoom})` }}
+              className="object-contain object-bottom pt-[5%] drop-shadow-[0_8px_12px_#751d001f] grayscale-0 group-hover:grayscale motion-safe:transition-[filter] motion-safe:duration-700"
             />
           )}
         </div>
@@ -98,7 +85,7 @@ function Profile({ leader }: { leader: (typeof leaders)[number] }) {
               <span className="mt-1.5 block text-sm font-normal text-stone-600">
                 {leader.role}
               </span>
-              <span className="sr-only">Biography</span>
+              <span className="sr-only">{data.bioLabel}</span>
             </span>
             <span
               className={`grid size-11 shrink-0 place-items-center rounded-full motion-safe:transition-colors ${open ? "bg-[#eb420a] text-white" : "bg-[#fff0e9] text-[#c73805] group-hover:bg-[#eb420a] group-hover:text-white"}`}
@@ -182,19 +169,17 @@ export function TeamLeadership() {
         <div className="mb-9 flex flex-col gap-4 lg:mb-12 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-sm font-medium tracking-widest uppercase">
-              <span aria-hidden="true" className="mr-2 text-[#eb420a]"></span>
-              Orbinex IT
+              {data.label}
             </p>
             <h2
               id="leadership-title"
               className="mt-4 text-[clamp(2.15rem,4.4vw,4.25rem)] leading-[1.08] font-medium tracking-[-0.055em]"
             >
-              Our <span className="text-[#eb420a]">leadership</span>
+              {data.title} <span className="text-[#eb420a]">{data.accent}</span>
             </h2>
           </div>
           <p className="max-w-sm leading-relaxed text-stone-600">
-            Meet the people guiding our work across business, product design and
-            engineering.
+            {data.description}
           </p>
         </div>
         <ul

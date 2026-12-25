@@ -2,19 +2,10 @@
 
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
+import { teamLife as data } from "../data/team";
 import { useEffect, useRef, useState } from "react";
 
-const demo = (id: string) =>
-  `https://images.unsplash.com/photo-${id}?w=900&q=80`;
-
-// Replace demo("...") with "/images/team/life/1.jpg" etc.
-const photos = [
-  { src: demo("1522071820081-009f0129c71c"), title: "Around the table" },
-  { src: demo("1552664730-d307ca884978"), title: "Whiteboard sessions" },
-  { src: demo("1497366754035-f200968a6e72"), title: "Our workspace" },
-  { src: demo("1556761175-4b46a572b786"), title: "Sharing ideas" },
-  { src: demo("1521737711867-e3b97375f902"), title: "Better together" },
-];
+const { photos } = data;
 
 const control =
   "grid size-11 place-items-center rounded-full border border-orange-200 bg-white text-neutral-900 transition-colors hover:border-[#EB420A] hover:text-[#D83803] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EB420A]";
@@ -69,25 +60,23 @@ export function TeamLife() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.16em]">
-              <span className="mr-2 text-[#D83803]"></span>Life at Orbinex IT
+              {data.label}
             </p>
             <h2
               id="life-title"
               className="mt-4 text-[clamp(2.25rem,5vw,4.75rem)] leading-[1.04] font-semibold tracking-[-0.06em]"
             >
-              Life beyond <span className="text-[#EB420A]">the code.</span>
+              {data.title} <span className="text-[#EB420A]">{data.accent}</span>
             </h2>
             <p className="mt-5 max-w-xl text-base leading-7 text-neutral-600">
-              A sketch on the whiteboard, a second pair of eyes on a tricky bug,
-              a coffee break that turns into a new idea. This is how we work
-              together.
+              {data.description}
             </p>
           </div>
           <div className="flex items-center gap-2">
             <button
               type="button"
               className={control}
-              aria-label="Previous photo"
+              aria-label={data.previous}
               onClick={() => {
                 setPlaying(false);
                 move(-1);
@@ -98,7 +87,7 @@ export function TeamLife() {
             <button
               type="button"
               className="grid size-12 place-items-center rounded-full bg-[#D83803] text-white shadow-lg shadow-orange-600/15 hover:bg-[#B42D00] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EB420A]"
-              aria-label={playing ? "Pause gallery" : "Play gallery"}
+              aria-label={playing ? data.pause : data.play}
               onClick={() => setPlaying((p) => !p)}
             >
               {playing ? (
@@ -110,7 +99,7 @@ export function TeamLife() {
             <button
               type="button"
               className={control}
-              aria-label="Next photo"
+              aria-label={data.next}
               onClick={() => {
                 setPlaying(false);
                 move(1);
@@ -124,7 +113,7 @@ export function TeamLife() {
         <div
           ref={rail}
           role="region"
-          aria-label="Team photo gallery"
+          aria-label={data.gallery}
           tabIndex={0}
           onFocus={() => setPlaying(false)}
           onPointerDown={() => setPlaying(false)}

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
+import { teamWorkTogether as data, teamContact } from "../data/team";
 import { useEffect, useRef } from "react";
 
 export function TeamWorkTogether() {
@@ -61,31 +62,28 @@ export function TeamWorkTogether() {
       />
       <div ref={content} className="mx-auto max-w-5xl">
         <p className="text-xs font-semibold tracking-[0.16em] uppercase">
-          <span aria-hidden className="mr-2 text-[#D83803]"></span>
-          Let’s work together
+          {data.label}
         </p>
 
         <h2
           id="team-project-title"
           className="mt-6 text-[clamp(2.35rem,7vw,6.5rem)] leading-[1.04] font-semibold tracking-[-0.065em]"
         >
-          You’ve met our team.
-          <span className="block text-[#EB420A]">Tell us your idea.</span>
+          {data.title}
+          <span className="block text-[#EB420A]">{data.accent}</span>
         </h2>
 
         <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-neutral-600 sm:text-lg">
-          What would you like to make easier for your customers? We’ll help you
-          decide what to build first, from a simpler checkout to a new mobile
-          app.
+          {data.description}
         </p>
 
         <div className="mt-9">
           <Link
-            href="/contact"
+            href={teamContact.href}
             className="group inline-flex items-center gap-1 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D83803]"
           >
             <span className="grid h-14 place-items-center rounded-full border border-[#EB420A] bg-white px-7 font-semibold text-[#B82E00] transition-colors group-hover:bg-[#D83803] group-hover:text-white">
-              Start a Project
+              {data.button}
             </span>
             <span className="grid size-14 place-items-center rounded-full bg-[#EB420A] text-white shadow-lg shadow-orange-600/20 transition-colors group-hover:bg-[#D83803]">
               <ArrowUpRight
@@ -98,19 +96,19 @@ export function TeamWorkTogether() {
 
         <div className="mt-8 flex flex-col items-center justify-center gap-x-6 text-sm font-medium text-neutral-700 sm:flex-row">
           <a
-            href="mailto:orbinexit19@gmail.com"
+            href={`mailto:${teamContact.email}`}
             className="inline-flex min-h-11 items-center gap-2 hover:text-[#B82E00] hover:underline"
           >
             <Mail aria-hidden size={17} className="text-[#D83803]" />
-            orbinexit19@gmail.com
+            {teamContact.email}
           </a>
           <span aria-hidden className="hidden h-4 w-px bg-[#F69C7E] sm:block" />
           <a
-            href="tel:+8801613543559"
+            href={teamContact.tel}
             className="inline-flex min-h-11 items-center gap-2 hover:text-[#B82E00] hover:underline"
           >
             <Phone aria-hidden size={16} className="text-[#D83803]" />
-            +880 1613 543559
+            {teamContact.phone}
           </a>
         </div>
       </div>

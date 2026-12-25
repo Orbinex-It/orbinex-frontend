@@ -5,11 +5,7 @@ import { TeamLife } from "@/modules/team/components/TeamLife";
 import { TeamJoin } from "@/modules/team/components/TeamJoin";
 import { TeamWorkTogether } from "@/modules/team/components/TeamWorkTogether";
 
-export const metadata = {
-  title: "Our Team",
-  description:
-    "Meet the creative minds and talented professionals behind Orbinex IT.",
-};
+export { teamMetadata as metadata } from "@/modules/team/data/team";
 
 export default function TeamPage() {
   return (

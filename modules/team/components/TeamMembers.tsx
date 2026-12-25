@@ -2,69 +2,19 @@
 
 import Image from "next/image";
 import { Plus } from "lucide-react";
+import { teamMembers as data } from "../data/team";
 import { useEffect, useId, useRef, useState } from "react";
 
-// Demo profiles only. Replace with your real team before publishing.
-const members = [
-  {
-    name: "Nadia Islam",
-    role: "Product Designer",
-    department: "Design",
-    photo: "/images/team/members/1.png",
-    bio: "Maps customer journeys and tests interactive prototypes before development begins.",
-  },
-  {
-    name: "Rafi Khan",
-    role: "Frontend Developer",
-    department: "Development",
-    photo: "/images/team/members/2.png",
-    bio: "Builds accessible interfaces that work across phones, tablets and desktops.",
-  },
-  {
-    name: "Adnan Ali",
-    role: "Backend Developer",
-    department: "Development",
-    photo: "/images/team/members/3.png",
-    bio: "Connects applications to databases, payments and internal tools.",
-  },
-  {
-    name: "Maliha Noor",
-    role: "QA Engineer",
-    department: "QA",
-    photo: "/images/team/members/4.png",
-    bio: "Tests customer journeys across browsers and helps developers reproduce bugs.",
-  },
-  {
-    name: "Fahim Ahmed",
-    role: "Mobile Developer",
-    department: "Development",
-    photo: "/images/team/members/5.png",
-    bio: "Builds Android and iOS apps that stay responsive on slower connections.",
-  },
-  {
-    name: "Tania Rahman",
-    role: "Visual Designer",
-    department: "Design",
-    photo: "/images/team/members/6.png",
-    bio: "Creates icons, typography and reusable styles for web and mobile products.",
-  },
-  {
-    name: "Nusrat Jahan",
-    role: "Project Manager",
-    department: "Operations",
-    photo: "/images/team/members/7.png",
-    bio: "Coordinates releases and keeps clients updated on decisions and deadlines.",
-  },
-  {
-    name: "Imran Haque",
-    role: "Automation Tester",
-    department: "QA",
-    photo: "/images/team/members/8.png",
-    bio: "Writes automated checks for critical workflows like signup and checkout.",
-  },
-];
+const { members } = data;
+const portraitZoom: Record<string, number> = {
+  "/images/team/members/1.png": 1.18,
+  "/images/team/members/2.png": 1.07,
+  "/images/team/members/3.png": 1.28,
+  "/images/team/members/4.png": 1.2,
+};
+
 const departments = [
-  "All",
+  data.all,
   ...Array.from(new Set(members.map((m) => m.department))),
 ];
 
@@ -72,6 +22,7 @@ function Profile({ member }: { member: (typeof members)[number] }) {
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
   const id = useId();
+  const zoom = portraitZoom[member.photo] ?? 1.17;
 
   return (
     <li>
@@ -120,7 +71,8 @@ function Profile({ member }: { member: (typeof members)[number] }) {
               fill
               sizes="(min-width: 1400px) 300px, (min-width: 1024px) 23vw, (min-width: 560px) 45vw, 92vw"
               onError={() => setFailed(true)}
-              className="object-cover object-top origin-bottom drop-shadow-[0_8px_12px_#751d001f] md:grayscale md:group-hover:grayscale-0 md:group-focus-within:grayscale-0 motion-safe:transition-all motion-safe:duration-700 motion-safe:group-hover:scale-[1.035]"
+              style={{ transformOrigin: "50% 6%", transform: `scale(${zoom})` }}
+              className="object-contain object-bottom pt-[5%] drop-shadow-[0_8px_12px_#751d001f] grayscale-0 group-hover:grayscale md:group-focus-within:grayscale motion-safe:transition-[filter] motion-safe:duration-700"
             />
           )}
         </div>
@@ -139,7 +91,7 @@ function Profile({ member }: { member: (typeof members)[number] }) {
               <span className="mt-1.5 block text-sm font-normal text-stone-600">
                 {member.role}
               </span>
-              <span className="sr-only">Biography</span>
+              <span className="sr-only">{data.bioLabel}</span>
             </span>
             <span
               className={`grid size-11 shrink-0 place-items-center rounded-full motion-safe:transition-colors ${open ? "bg-[#eb420a] text-white" : "bg-[#fff0e9] text-[#c73805] group-hover:bg-[#eb420a] group-hover:text-white"}`}
@@ -169,9 +121,11 @@ function Profile({ member }: { member: (typeof members)[number] }) {
 }
 
 export function TeamMembers() {
-  const [active, setActive] = useState("All");
+  const [active, setActive] = useState(data.all);
   const visible =
-    active === "All" ? members : members.filter((m) => m.department === active);
+    active === data.all
+      ? members
+      : members.filter((m) => m.department === active);
   const gridId = useId();
   const list = useRef<HTMLUListElement>(null);
   useEffect(() => {
@@ -226,27 +180,22 @@ export function TeamMembers() {
       <div className="mx-auto max-w-[1240px] border-t border-stone-200 pt-12 lg:pt-20">
         <div className="text-center">
           <p className="text-sm font-medium tracking-widest uppercase">
-            <span aria-hidden="true" className="mr-2 text-[#eb420a]"></span>
-            Orbinex IT
+            {data.label}
           </p>
           <h2
             id="team-members-heading"
             className="mt-4 text-[clamp(2.15rem,4.4vw,4.25rem)] leading-[1.08] font-medium tracking-[-0.055em]"
           >
-            Meet our <span className="text-[#eb420a]">team</span>
+            {data.title} <span className="text-[#eb420a]">{data.accent}</span>
           </h2>
         </div>
         <div
           role="group"
-          aria-label="Filter by department"
+          aria-label={data.filter}
           className="mx-auto mt-7 mb-9 flex w-fit max-w-full flex-wrap justify-center gap-1.5 rounded-3xl bg-stone-100 p-1.5 sm:rounded-full"
         >
           {departments.map((dept) => {
             const selected = dept === active;
-            const count =
-              dept === "All"
-                ? members.length
-                : members.filter((m) => m.department === dept).length;
             return (
               <button
                 type="button"
@@ -254,20 +203,15 @@ export function TeamMembers() {
                 aria-pressed={selected}
                 aria-controls={gridId}
                 onClick={() => setActive(dept)}
-                className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d83803] motion-safe:transition-colors sm:px-5 ${selected ? "bg-[#d83803] text-white shadow-sm" : "text-stone-700 hover:bg-white hover:text-[#c73805]"}`}
+                className={`inline-flex min-h-11 cursor-pointer items-center rounded-full px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d83803] motion-safe:transition-colors sm:px-5 ${selected ? "bg-[#d83803] text-white shadow-sm" : "text-stone-700 hover:bg-white hover:text-[#c73805]"}`}
               >
                 {dept}
-                <span
-                  className={`rounded-full px-1.5 text-xs leading-5 ${selected ? "bg-white/20" : "bg-black/5"}`}
-                >
-                  {count}
-                </span>
               </button>
             );
           })}
         </div>
         <p className="sr-only" role="status">
-          {visible.length} team members shown, {active}
+          {visible.length} {data.status}, {active}
         </p>
         <ul
           ref={list}
@@ -276,7 +220,7 @@ export function TeamMembers() {
           className="grid items-start gap-5 min-[560px]:grid-cols-2 lg:grid-cols-4"
         >
           {visible.map((member) => (
-            <Profile key={member.photo} member={member} />
+            <Profile key={member.name + member.role} member={member} />
           ))}
         </ul>
       </div>
