@@ -2,493 +2,139 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
 import { useEffect, useRef, useState } from "react";
-
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
-import { Container } from "@/components/layout/Container";
-import { navigationLinks } from "../data/navigation";
+import { pages, navigationLinks } from "../data/navigation";
 
 export function Header() {
-  const pathname = usePathname();
+  const path = usePathname();
+  const [menuPath, setMenuPath] = useState<string | null>(null);
+  const open = menuPath !== null && menuPath === path;
+  const [scrolled, setScrolled] = useState(false);
+  const bar = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const close = () => setMenuPath(null);
 
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const headerRef = useRef<HTMLElement>(null);
-
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-
-  // Main Navigation
-  const mainNavigation = navigationLinks.filter(
-    ([, href]) => href !== "/contact",
-  );
-
-  // Active Page Detection
-  const isActive = (href: string) => {
-    if (href === "/") {
-      return pathname === "/";
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8);
+    const wide = window.matchMedia("(min-width: 64rem)");
+    const dismiss = () => setMenuPath(null);
+    const outside = (e: Event) => {
+      if (e.target instanceof Node && !bar.current?.contains(e.target))
+        dismiss();
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    wide.addEventListener("change", dismiss);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      window.removeEventListener("scroll", update);
+      wide.removeEventListener("change", dismiss);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
+  }, []);
+  useEffect(() => {
+    if (!open) return;
+    function escape(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setMenuPath(null);
+        toggle.current?.focus();
+      }
     }
+    document.addEventListener("keydown", escape);
+    return () => document.removeEventListener("keydown", escape);
+  }, [open]);
 
-    return pathname === href || pathname.startsWith(`${href}/`);
-  };
-
-  // Navbar Scroll Shadow
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-
-    handleScroll();
-
-    window.addEventListener("scroll", handleScroll, {
-      passive: true,
+  function current(href: string) {
+    if (path === href) return "page" as const;
+    if (href !== "/" && path?.startsWith(href + "/"))
+      return "location" as const;
+  }
+  const active = "bg-[#D83803] text-white! shadow-sm hover:text-white!";
+  function items(mobile: boolean) {
+    return navigationLinks.map(([label, href]) => {
+      if (!mobile && href === pages.contact.href) return null;
+      const selected = current(href);
+      return (
+        <Link
+          key={href}
+          href={href}
+          aria-current={selected}
+          onClick={close}
+          className={`flex items-center justify-between font-medium motion-safe:transition-colors ${mobile ? "min-h-12 rounded-2xl px-5" : "min-h-11 rounded-full px-5 text-sm xl:px-6"} ${selected ? active : "text-neutral-700 hover:bg-[#FFF0E9] hover:text-[#AD2A00]"}`}
+        >
+          {label}
+          {mobile && <ArrowUpRight aria-hidden size={17} />}
+        </Link>
+      );
     });
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  // Close Mobile Menu on Outside Click
-  useEffect(() => {
-    if (!isMenuOpen) return;
-
-    const handleOutsideClick = (event: PointerEvent) => {
-      if (
-        event.target instanceof Node &&
-        headerRef.current &&
-        !headerRef.current.contains(event.target)
-      ) {
-        setIsMenuOpen(false);
-      }
-    };
-
-    document.addEventListener("pointerdown", handleOutsideClick);
-
-    return () => {
-      document.removeEventListener("pointerdown", handleOutsideClick);
-    };
-  }, [isMenuOpen]);
-
-  // Close Mobile Menu on Desktop
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(min-width: 64rem)");
-
-    const handleResize = () => {
-      if (mediaQuery.matches) {
-        setIsMenuOpen(false);
-      }
-    };
-
-    mediaQuery.addEventListener("change", handleResize);
-
-    return () => {
-      mediaQuery.removeEventListener("change", handleResize);
-    };
-  }, []);
-
-  const closeMenu = () => {
-    setIsMenuOpen(false);
-  };
-
+  }
   return (
     <header
-      ref={headerRef}
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && isMenuOpen) {
-          closeMenu();
-          menuButtonRef.current?.focus();
-        }
-      }}
-      className={`
-        sticky top-0 z-50
-        w-full
-        border-b
-        transition-all duration-300
-        motion-reduce:transition-none
-        ${
-          isScrolled || isMenuOpen
-            ? "border-brand-500/10 bg-white/95 shadow-[0_8px_35px_rgba(66,17,0,0.09)] backdrop-blur-xl"
-            : "border-transparent bg-white"
-        }
-      `}
+      ref={bar}
+      id="top"
+      className={`sticky top-0 z-50 border-b bg-white/95 backdrop-blur-xl motion-safe:transition-shadow [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 ${scrolled || open ? "border-stone-100 shadow-[0_8px_28px_#42110010]" : "border-transparent"}`}
     >
-      <Container
-        className={`
-          flex max-w-7xl
-          items-center justify-between
-          gap-3
-          transition-all duration-300
-          motion-reduce:transition-none
-          ${isScrolled ? "h-16 lg:h-[76px]" : "h-[74px] lg:h-[100px]"}
-        `}
-      >
-        {/* =========================
-            COMPANY LOGO
-        ========================== */}
-
+      <div className="mx-auto flex min-h-[72px] max-w-7xl items-center justify-between gap-3 px-5 sm:px-8 lg:min-h-[92px]">
         <Link
-          href="/"
-          aria-label="Orbinex IT Home"
-          onClick={closeMenu}
-          className="
-            group flex shrink-0
-            items-center
-            whitespace-nowrap
-            rounded-lg
-            focus-visible:outline-2
-            focus-visible:outline-offset-4
-            focus-visible:outline-brand-500
-          "
+          href={pages.home.href}
+          onClick={close}
+          className="whitespace-nowrap text-2xl font-bold tracking-[-.055em] text-neutral-950 sm:text-3xl"
         >
-          <span
-            className="
-              text-[26px]
-              leading-none
-              font-semibold
-              tracking-[-0.055em]
-              text-[#171717]
-              sm:text-[30px]
-              xl:text-[34px]
-            "
-          >
-            Orbin
-            <span
-              className="
-                text-brand-500
-                transition-colors duration-300
-                group-hover:text-brand-600
-              "
-            >
-              e
-            </span>
-            x
-          </span>
-
-          <span
-            className="
-              ml-1.5
-              text-[26px]
-              leading-none
-              font-semibold
-              tracking-[-0.055em]
-              text-brand-500
-              sm:text-[30px]
-              xl:text-[34px]
-            "
-          >
-            IT
-          </span>
+          Orbin<span className="text-[#EB420A]">e</span>x{" "}
+          <span className="text-[#EB420A]">IT</span>
         </Link>
-
-        {/* =========================
-            DESKTOP NAVIGATION
-        ========================== */}
-
         <nav
           aria-label="Main navigation"
-          className="
-            hidden items-center
-            rounded-full
-            bg-[#F6F6F6]
-            lg:flex
-          "
+          className="hidden rounded-full bg-neutral-100 p-1 lg:flex"
         >
-          {mainNavigation.map(([label, href]) => {
-            const active = isActive(href);
-
-            return (
-              <Link
-                key={href}
-                href={href}
-                aria-current={active ? "page" : undefined}
-                className={`
-                  relative flex
-                  h-[48px]
-                  items-center justify-center
-                  whitespace-nowrap
-                  rounded-full
-                  px-4
-                  text-sm font-medium
-                  transition-all duration-300
-                  xl:h-[52px]
-                  xl:px-6
-                  xl:text-[15px]
-                  focus-visible:outline-2
-                  focus-visible:outline-offset-2
-                  focus-visible:outline-brand-500
-                  ${
-                    active
-                      ? "bg-brand-500 text-brand-950 shadow-[0_4px_14px_rgba(235,66,10,0.18)]"
-                      : "text-[#383838] hover:bg-brand-500/10 hover:text-brand-text"
-                  }
-                `}
-              >
-                <span className="relative z-10">{label}</span>
-              </Link>
-            );
-          })}
+          {items(false)}
         </nav>
-
-        {/* =========================
-            RIGHT SIDE ACTIONS
-        ========================== */}
-
-        <div className="flex shrink-0 items-center gap-3">
-          {/* Contact Us Button */}
+        <div className="flex items-center gap-3">
           <Link
-            href="/contact"
-            onClick={closeMenu}
-            aria-current={isActive("/contact") ? "page" : undefined}
-            className="
-              group hidden
-              items-center gap-1
-              rounded-full
-              sm:inline-flex
-              focus-visible:outline-2
-              focus-visible:outline-offset-4
-              focus-visible:outline-brand-500
-            "
+            href={pages.contact.href}
+            onClick={close}
+            aria-current={current(pages.contact.href)}
+            className="group hidden items-center gap-1 rounded-full sm:flex"
           >
-            {/* Outline Pill Button */}
             <span
-              className={`
-                flex h-[48px]
-                items-center justify-center
-                whitespace-nowrap
-                rounded-full
-                border border-brand-500
-                px-6
-                text-sm font-medium
-                transition-all duration-300
-                xl:h-[52px]
-                xl:px-8
-                xl:text-[15px]
-                ${
-                  isActive("/contact")
-                    ? "bg-brand-500 text-brand-950"
-                    : "bg-transparent text-brand-text group-hover:bg-brand-500 group-hover:text-brand-950"
-                }
-              `}
+              className={`rounded-full border border-[#D83803] px-5 py-3 text-sm font-semibold motion-safe:transition-colors group-hover:bg-[#D83803] group-hover:text-white! ${current(pages.contact.href) ? active : "text-[#BE3100]"}`}
             >
-              Contact Us
+              {pages.contact.label}
             </span>
-
-            {/* Circular Arrow Button */}
-            <span
-              className="
-                flex size-[48px]
-                shrink-0 items-center
-                justify-center
-                rounded-full
-                bg-brand-500
-                text-white
-                transition-all duration-300
-                group-hover:bg-brand-600
-                group-hover:shadow-lg
-                group-hover:shadow-brand-500/25
-                xl:size-[52px]
-              "
-            >
+            <span className="grid size-[46px] place-items-center rounded-full bg-[#D83803] text-white!">
               <ArrowUpRight
-                size={23}
-                strokeWidth={1.6}
-                aria-hidden="true"
-                className="
-                  transition-transform
-                  duration-300
-                  motion-safe:group-hover:rotate-45
-                "
+                aria-hidden
+                size={21}
+                className="motion-safe:transition-transform motion-safe:group-hover:rotate-45"
               />
             </span>
           </Link>
-
-          {/* Mobile Menu Button */}
           <button
-            ref={menuButtonRef}
             type="button"
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isMenuOpen}
+            aria-label={open ? "Close menu" : "Open menu"}
             aria-controls="mobile-navigation"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className={`
-              flex size-11
-              shrink-0 items-center
-              justify-center
-              rounded-full
-              border
-              transition-all duration-300
-              lg:hidden
-              focus-visible:outline-2
-              focus-visible:outline-offset-4
-              focus-visible:outline-brand-500
-              ${
-                isMenuOpen
-                  ? "border-brand-500 bg-brand-500 text-white"
-                  : "border-brand-500/20 bg-brand-50 text-brand-text hover:bg-brand-500/15"
-              }
-            `}
+            aria-expanded={open}
+            ref={toggle}
+            onClick={() => setMenuPath(open ? null : path)}
+            className="grid size-11 cursor-pointer place-items-center rounded-full border border-stone-200 bg-stone-50 text-neutral-900 aria-expanded:bg-[#D83803] aria-expanded:text-white! lg:hidden"
           >
-            {isMenuOpen ? (
-              <X size={23} strokeWidth={1.8} aria-hidden="true" />
-            ) : (
-              <Menu size={23} strokeWidth={1.8} aria-hidden="true" />
-            )}
+            {open ? <X aria-hidden /> : <Menu aria-hidden />}
           </button>
         </div>
-      </Container>
-
-      {/* =========================
-          MOBILE NAVIGATION
-      ========================== */}
-
-      {isMenuOpen && (
-        <div
-          id="mobile-navigation"
-          className="
-            navbar-mobile-menu
-            absolute inset-x-0
-            top-full
-            max-h-[calc(100dvh-80px)]
-            overflow-y-auto
-            border-t border-brand-500/10
-            bg-white
-            shadow-[0_20px_40px_rgba(66,17,0,0.10)]
-            lg:hidden
-          "
-        >
-          <Container className="max-w-7xl py-5">
-            <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
-              {mainNavigation.map(([label, href], index) => {
-                const active = isActive(href);
-
-                return (
-                  <Link
-                    key={href}
-                    href={href}
-                    onClick={closeMenu}
-                    aria-current={active ? "page" : undefined}
-                    className={`
-                        group flex
-                        items-center justify-between
-                        rounded-2xl
-                        px-5 py-4
-                        text-base font-medium
-                        transition-all duration-300
-                        ${
-                          active
-                            ? "bg-brand-500 text-brand-950"
-                            : "bg-[#F8F8F8] text-[#252525] hover:bg-brand-50 hover:text-brand-text"
-                        }
-                      `}
-                  >
-                    <div className="flex items-center gap-4">
-                      {/* Menu Number */}
-                      <span
-                        aria-hidden="true"
-                        className={`
-                            font-mono text-xs
-                            ${active ? "text-brand-950" : "text-brand-text"}
-                          `}
-                      >
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-
-                      <span>{label}</span>
-                    </div>
-
-                    <ArrowUpRight
-                      size={19}
-                      strokeWidth={1.7}
-                      aria-hidden="true"
-                      className="
-                          transition-transform
-                          duration-300
-                          motion-safe:group-hover:translate-x-1
-                          motion-safe:group-hover:-translate-y-1
-                        "
-                    />
-                  </Link>
-                );
-              })}
-
-              {/* Mobile Contact Button */}
-              <Link
-                href="/contact"
-                onClick={closeMenu}
-                className="
-                  group mt-3
-                  flex items-center
-                  gap-1 rounded-full
-                  sm:hidden
-                "
-              >
-                <span
-                  className="
-                    flex h-13 flex-1
-                    items-center justify-center
-                    rounded-full
-                    border border-brand-500
-                    text-base font-semibold
-                    text-brand-text
-                    transition-all duration-300
-                    group-hover:bg-brand-500
-                    group-hover:text-brand-950
-                  "
-                >
-                  Contact Us
-                </span>
-
-                <span
-                  className="
-                    flex size-13
-                    shrink-0 items-center
-                    justify-center
-                    rounded-full
-                    bg-brand-500 text-white
-                  "
-                >
-                  <ArrowUpRight
-                    size={23}
-                    strokeWidth={1.7}
-                    aria-hidden="true"
-                  />
-                </span>
-              </Link>
-            </nav>
-          </Container>
-        </div>
-      )}
-
-      {/* Mobile Menu Animation */}
-      <style>
-        {`
-          .navbar-mobile-menu {
-            animation: navbarSlideDown 0.3s ease-out;
-          }
-
-          @keyframes navbarSlideDown {
-            from {
-              opacity: 0;
-              transform: translateY(-12px);
-            }
-
-            to {
-              opacity: 1;
-              transform: translateY(0);
-            }
-          }
-
-          @media (prefers-reduced-motion: reduce) {
-            .navbar-mobile-menu {
-              animation: none;
-            }
-          }
-        `}
-      </style>
+      </div>
+      <nav
+        id="mobile-navigation"
+        aria-label="Mobile navigation"
+        hidden={!open}
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-74px)] overflow-y-auto overscroll-contain rounded-b-3xl bg-white px-5 pt-2 pb-5 shadow-xl shadow-black/10 sm:px-8 lg:hidden motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-2 motion-safe:duration-200"
+      >
+        <div className="grid gap-1">{items(true)}</div>
+      </nav>
     </header>
   );
 }
+export default Header;

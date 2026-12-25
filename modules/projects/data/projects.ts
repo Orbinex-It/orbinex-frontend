@@ -205,3 +205,14 @@ export const projectDetails = {
   contactHref: "/contact",
   live: "Visit website",
 };
+
+export const projectsCTA = {
+  label: "Let’s work together",
+  title: "What should we",
+  accent: "build next?",
+  description:
+    "Tell us who your product is for and what they need to do. We’ll help you decide what to build first.",
+  action: "Start a project",
+  href: "/contact",
+  email: "orbinexit19@gmail.com",
+} as const;

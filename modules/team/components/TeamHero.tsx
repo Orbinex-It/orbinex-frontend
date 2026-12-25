@@ -3,26 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Orbit } from "lucide-react";
+import { teamHero as data, teamContact } from "../data/team";
 import { useEffect, useRef } from "react";
 
-const photos = [
-  {
-    file: "1.jpg",
-    position: "hidden sm:block sm:left-[12%] sm:top-[17%] -rotate-12",
-  },
-  {
-    file: "2.jpg",
-    position: "left-[20%] top-[13%] sm:left-[31%] sm:top-[6%] -rotate-6 z-10",
-  },
-  { file: "3.jpg", position: "left-1/2 top-0 z-20" },
-  {
-    file: "4.jpg",
-    position: "left-[80%] top-[13%] sm:left-[69%] sm:top-[6%] rotate-6 z-10",
-  },
-  {
-    file: "5.jpg",
-    position: "hidden sm:block sm:left-[88%] sm:top-[17%] rotate-12",
-  },
+const positions = [
+  "hidden sm:block sm:left-[12%] sm:top-[17%] -rotate-12",
+  "left-[20%] top-[13%] sm:left-[31%] sm:top-[6%] -rotate-6 z-10",
+  "left-1/2 top-0 z-20",
+  "left-[80%] top-[13%] sm:left-[69%] sm:top-[6%] rotate-6 z-10",
+  "hidden sm:block sm:left-[88%] sm:top-[17%] rotate-12",
 ];
 
 export function TeamHero() {
@@ -71,28 +60,27 @@ export function TeamHero() {
       <div className="mx-auto max-w-[1240px]">
         <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[.15em] uppercase">
           <Orbit aria-hidden="true" size={18} className="text-[#eb420a]" />
-          Our team
+          {data.label}
         </p>
         <h1
           id="team-title"
           className="mt-5 text-[clamp(2.5rem,6vw,5.75rem)] leading-[1.03] font-medium tracking-[-0.065em] text-balance"
         >
-          The people behind{" "}
-          <span className="block text-[#eb420a]">Orbinex IT</span>
+          {data.title}{" "}
+          <span className="block text-[#eb420a]">{data.accent}</span>
         </h1>
         <p className="mx-auto mt-5 max-w-[600px] text-[15px] leading-relaxed text-balance text-stone-600 sm:text-lg">
-          Meet the designers, developers and testers in Dhaka who take your idea
-          from a first sketch to a product people use every day.
+          {data.description}
         </p>
         <div
           ref={album}
           aria-hidden="true"
           className="relative mx-auto mt-10 aspect-[1.78] max-w-[1120px] sm:mt-14 sm:aspect-[3.1]"
         >
-          {photos.map(({ file, position }, i) => (
+          {data.photos.map((file, i) => (
             <div
               key={file}
-              className={`absolute w-[44%] -translate-x-1/2 hover:z-30 sm:w-[23%] ${position}`}
+              className={`absolute w-[44%] -translate-x-1/2 hover:z-30 sm:w-[23%] ${positions[i]}`}
             >
               <div
                 data-photo=""
@@ -100,7 +88,7 @@ export function TeamHero() {
               >
                 <div className="relative size-full overflow-hidden rounded-[14px] sm:rounded-[18px]">
                   <Image
-                    src={`/images/team/hero/${file}`}
+                    src={file}
                     alt=""
                     fill
                     priority={i === 2}
@@ -113,11 +101,11 @@ export function TeamHero() {
           ))}
         </div>
         <Link
-          href="/contact"
+          href={teamContact.href}
           className="group mt-7 inline-flex items-center gap-1 rounded-full text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c73805]"
         >
           <span className="grid h-12 place-items-center rounded-full border border-[#eb420a] bg-white px-7 text-[#bc3506] group-hover:bg-[#fff4f0]">
-            Work with us
+            {data.button}
           </span>
           <span className="grid size-12 place-items-center rounded-full bg-[#eb420a] text-white group-hover:bg-[#d83803]">
             <ArrowUpRight

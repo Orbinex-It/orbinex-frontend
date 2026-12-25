@@ -728,3 +728,16 @@
     transform: none;
   }
 }
+@theme {
+  --animate-hero-float: hero-float 4s ease-in-out infinite alternate;
+
+  @keyframes hero-float {
+    from {
+      translate: 0 -5px;
+    }
+
+    to {
+      translate: 0 5px;
+    }
+  }
+}
