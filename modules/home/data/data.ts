@@ -15,11 +15,11 @@ export const hero = {
     href: pages.projects.href,
   },
   photos: {
-    outer: "/images/hero/outer.png",
-    inner: "/images/hero/inner.png",
-    center: "/images/hero/center.png",
-    right: "/images/hero/right.png",
-    "far-right": "/images/hero/far-right.png",
+    outer: "/images/hero/3.png",
+    inner: "/images/hero/2.png",
+    center: "/images/hero/1.png",
+    right: "/images/hero/4.png",
+    "far-right": "/images/hero/5.png",
   },
 };
 export const featured = {

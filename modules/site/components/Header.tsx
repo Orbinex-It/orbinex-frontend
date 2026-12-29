@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -82,10 +83,17 @@ export function Header() {
         <Link
           href={pages.home.href}
           onClick={close}
-          className="whitespace-nowrap text-2xl font-bold tracking-[-.055em] text-neutral-950 sm:text-3xl"
+          aria-label="Orbinex IT home"
+          className="relative block h-10 w-[min(40vw,144px)] shrink-0 sm:h-12 sm:w-40 xl:w-44"
         >
-          Orbin<span className="text-[#EB420A]">e</span>x{" "}
-          <span className="text-[#EB420A]">IT</span>
+          <Image
+            src="/images/brand/orbinex-logo.svg"
+            alt="Orbinex IT"
+            fill
+            unoptimized
+            priority
+            className="object-contain object-left"
+          />
         </Link>
         <nav
           aria-label="Main navigation"

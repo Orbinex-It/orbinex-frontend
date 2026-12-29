@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Copy, Plus } from "lucide-react";
+import { ArrowUpRight, LoaderCircle, Plus } from "lucide-react";
 import { contact } from "../data/contact";
 
 const f = contact.form;
@@ -10,50 +10,48 @@ const field =
 
 export function ContactForm() {
   const [status, setStatus] = useState("");
-  const [backup, setBackup] = useState("");
+  const [busy, setBusy] = useState(false);
   return (
     <form
       aria-labelledby="enquiry-title"
       method="post"
-      onChange={() => {
-        setStatus("");
-        setBackup("");
-      }}
+      aria-busy={busy}
+      onChange={() => setStatus("")}
       onSubmit={async (e) => {
         e.preventDefault();
-        const values = new FormData(e.currentTarget);
-        const read = (key: string) => String(values.get(key) ?? "").trim();
-        const choices = values.getAll("services").join(", ");
-        if (!read("name") || !read("message")) {
-          setStatus(f.required);
-          return;
+        if (busy) return;
+        const form = e.currentTarget;
+        const values = new FormData(form);
+        setBusy(true);
+        setStatus(f.sending);
+        try {
+          const response = await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: values.get("name"),
+              email: values.get("email"),
+              services: values.getAll("services"),
+              message: values.get("message"),
+              website: values.get("website"),
+            }),
+          });
+          if (response.ok && (await response.json()).ok === true) {
+            form.reset();
+            setStatus(f.success);
+          } else
+            setStatus(
+              response.status === 429
+                ? f.limit
+                : response.status === 400
+                  ? f.invalid
+                  : f.error,
+            );
+        } catch {
+          setStatus(f.error);
+        } finally {
+          setBusy(false);
         }
-        const body = [
-          f.name + ": " + read("name"),
-          f.email + ": " + read("email"),
-          ...(choices ? [f.services + " " + choices] : []),
-          "",
-          read("message"),
-        ].join("\r\n");
-        const submitter = (e.nativeEvent as SubmitEvent).submitter;
-        if (submitter?.getAttribute("value") === "copy") {
-          try {
-            await navigator.clipboard.writeText(body);
-            setStatus(f.copied);
-          } catch {
-            setBackup(body);
-            setStatus(f.fallback);
-          }
-          return;
-        }
-        setBackup(body);
-        window.location.href =
-          "mailto:" +
-          contact.email +
-          "?subject=" +
-          encodeURIComponent(f.subject) +
-          "&body=" +
-          encodeURIComponent(body);
       }}
       className="relative isolate min-w-0 overflow-hidden rounded-[1.75rem] border border-orange-100 bg-white p-5 shadow-[0_22px_70px_-32px_#75200033] motion-safe:transition-[translate,opacity] motion-safe:duration-700 sm:p-9 motion-safe:starting:translate-y-6 motion-safe:starting:opacity-0"
     >
@@ -67,102 +65,102 @@ export function ContactForm() {
       >
         {f.title}
       </h2>
-      <div className="mt-7 grid gap-5 sm:grid-cols-2">
-        <label className="min-w-0 text-sm font-semibold">
-          {f.name}
-          <input
-            required
-            autoComplete="name"
-            name="name"
-            maxLength={70}
-            className={field}
-          />
-        </label>
-        <label className="min-w-0 text-sm font-semibold">
-          {f.email}
-          <input
-            required
-            type="email"
-            autoComplete="email"
-            name="email"
-            maxLength={150}
-            className={field}
-          />
-        </label>
-      </div>
-      <fieldset className="mt-6 min-w-0">
-        <legend className="text-sm font-semibold">
-          {f.services}{" "}
-          <span className="font-normal text-neutral-500">{f.hint}</span>
-        </legend>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {f.options.map((option) => (
-            <label
-              key={option}
-              className="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border border-neutral-200 px-3 text-sm hover:border-orange-300 has-checked:border-[#EB420A] has-checked:bg-[#FFF4F0] has-checked:text-[#AF2D00] has-focus-visible:outline-2"
-            >
-              <input
-                type="checkbox"
-                name="services"
-                value={option}
-                className="peer sr-only"
-              />
-              <Plus
-                aria-hidden
-                size={15}
-                className="motion-safe:transition-transform peer-checked:rotate-45"
-              />
-              {option}
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      <label className="mt-6 block text-sm font-semibold">
-        {f.message}
-        <textarea
-          required
-          name="message"
-          maxLength={1200}
-          rows={4}
-          placeholder={f.placeholder}
-          className={field}
+      <fieldset disabled={busy} className="min-w-0">
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
         />
-      </label>
-      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold">
-        <button
-          type="submit"
-          value="email"
-          className="group flex cursor-pointer items-center gap-3 rounded-full bg-[#D83803] px-5 py-4 text-white hover:bg-[#AA2900]"
-        >
-          {f.submit}
-          <ArrowUpRight
-            aria-hidden
-            size={18}
-            className="motion-safe:transition-transform motion-safe:group-hover:rotate-45"
+        <div className="mt-7 grid gap-5 sm:grid-cols-2">
+          <label className="min-w-0 text-sm font-semibold">
+            {f.name}
+            <input
+              required
+              autoComplete="name"
+              name="name"
+              maxLength={70}
+              className={field}
+            />
+          </label>
+          <label className="min-w-0 text-sm font-semibold">
+            {f.email}
+            <input
+              required
+              type="email"
+              autoComplete="email"
+              name="email"
+              maxLength={150}
+              className={field}
+            />
+          </label>
+        </div>
+        <fieldset className="mt-6 min-w-0">
+          <legend className="text-sm font-semibold">
+            {f.services}{" "}
+            <span className="font-normal text-neutral-500">{f.hint}</span>
+          </legend>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {f.options.map((option) => (
+              <label
+                key={option}
+                className="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border border-neutral-200 px-3 text-sm hover:border-orange-300 has-checked:border-[#EB420A] has-checked:bg-[#FFF4F0] has-checked:text-[#AF2D00] has-focus-visible:outline-2"
+              >
+                <input
+                  type="checkbox"
+                  name="services"
+                  value={option}
+                  className="peer sr-only"
+                />
+                <Plus
+                  aria-hidden
+                  size={15}
+                  className="motion-safe:transition-transform peer-checked:rotate-45"
+                />
+                {option}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <label className="mt-6 block text-sm font-semibold">
+          {f.message}
+          <textarea
+            required
+            name="message"
+            maxLength={1200}
+            rows={4}
+            placeholder={f.placeholder}
+            className={field}
           />
-        </button>
+        </label>
         <button
           type="submit"
-          value="copy"
-          className="flex min-h-11 cursor-pointer items-center gap-2 hover:text-[#B42D00]"
+          className="group mt-6 inline-flex min-h-13 cursor-pointer items-center justify-center gap-3 rounded-full bg-[#d83803] px-8 font-semibold text-white! hover:bg-[#aa2900] disabled:cursor-wait disabled:opacity-70 max-sm:w-full"
         >
-          <Copy aria-hidden size={16} />
-          {f.copy}
+          {busy ? f.sending : f.submit}
+          {busy ? (
+            <LoaderCircle
+              aria-hidden
+              size={19}
+              className="motion-safe:animate-spin"
+            />
+          ) : (
+            <ArrowUpRight
+              aria-hidden
+              size={19}
+              className="motion-safe:transition-transform group-hover:rotate-45"
+            />
+          )}
         </button>
-      </div>
-      <p className="mt-3 text-sm text-neutral-600" role="status">
+      </fieldset>
+      <p
+        role="status"
+        className={`mt-3 text-sm ${status === f.success ? "text-green-800" : status && !busy ? "text-red-800" : "text-neutral-600"}`}
+      >
         {status || f.note}
       </p>
-      {backup && (
-        <textarea
-          readOnly
-          aria-label={f.subject}
-          value={backup}
-          onFocus={(e) => e.target.select()}
-          rows={6}
-          className={field}
-        />
-      )}
     </form>
   );
 }
