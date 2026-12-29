@@ -25,8 +25,8 @@ function Profile({ member }: { member: (typeof members)[number] }) {
   const zoom = portraitZoom[member.photo] ?? 1.17;
 
   return (
-    <li>
-      <article className="group overflow-hidden rounded-[28px] border border-stone-200 bg-white p-2 hover:border-[#f6af98] hover:shadow-[0_14px_44px_#eb420a12] motion-safe:transition-all motion-safe:duration-300 motion-safe:hover:-translate-y-1">
+    <li className="min-w-0">
+      <article className="group h-full overflow-hidden rounded-[28px] border border-stone-200 bg-white p-2 hover:border-[#f6af98] hover:shadow-[0_14px_44px_#eb420a12] motion-safe:transition-all motion-safe:duration-300 motion-safe:hover:-translate-y-1">
         <div className="relative grid aspect-[1/1.16] place-items-center overflow-hidden rounded-[21px] isolate bg-linear-to-br from-[#fff4f0] via-[#f6af98] to-[#eb420a]">
           <div
             aria-hidden="true"
@@ -82,13 +82,13 @@ function Profile({ member }: { member: (typeof members)[number] }) {
             aria-expanded={open}
             aria-controls={id}
             onClick={() => setOpen((old) => !old)}
-            className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-2xl px-2 py-4 text-left focus-visible:outline-2 focus-visible:outline-[#d83803] xl:px-3"
+            className="flex w-full cursor-pointer items-start justify-between gap-2 rounded-2xl px-2 py-4 text-left focus-visible:outline-2 focus-visible:outline-[#d83803] xl:px-3"
           >
-            <span>
-              <span className="block text-[clamp(1.1rem,1.5vw,1.4rem)] leading-tight font-medium tracking-[-0.04em]">
+            <span className="min-w-0">
+              <span className="block text-base leading-[1.3] font-semibold tracking-[-0.025em] wrap-anywhere xl:text-[17px]">
                 {member.name}
               </span>
-              <span className="mt-1.5 block text-sm font-normal text-stone-600">
+              <span className="mt-1.5 block text-sm leading-5 wrap-anywhere font-normal text-stone-600">
                 {member.role}
               </span>
               <span className="sr-only">{data.bioLabel}</span>
@@ -217,7 +217,7 @@ export function TeamMembers() {
           ref={list}
           id={gridId}
           key={active}
-          className="grid items-start gap-5 min-[560px]:grid-cols-2 lg:grid-cols-4"
+          className="grid auto-rows-fr items-stretch gap-5 min-[560px]:grid-cols-2 lg:grid-cols-4"
         >
           {visible.map((member) => (
             <Profile key={member.name + member.role} member={member} />

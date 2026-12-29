@@ -1,3 +1,4 @@
+import { featured } from "../data/data";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -18,26 +19,25 @@ export function HomeFeaturedWork() {
     >
       <div className="mx-auto max-w-[1240px]">
         <p className="text-[13px] font-semibold uppercase tracking-widest [&_span]:text-[#eb420a]">
-          <span aria-hidden>//</span> Featured work
+          {featured.label}
         </p>
         <div className="my-6 flex flex-wrap items-center justify-between gap-4 [&_h2]:text-[clamp(34px,3.65vw,56px)] [&_h2]:leading-[1.05] [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:uppercase [&_h2_span]:text-[#eb420a]">
           <h2 id="work-title">
-            From checkout to doorstep<span>.</span>
+            {featured.title}
+            <span>.</span>
           </h2>
           <Link
             className="group flex items-center gap-1 text-sm font-medium text-[#b83404] [&_span]:rounded-full [&_span]:border [&_span]:border-[#eb420a] [&_span]:px-6 [&_span]:py-3 hover:[&_span]:bg-[#fff4f0] [&_i]:grid [&_i]:size-12 [&_i]:place-items-center [&_i]:rounded-full [&_i]:bg-[#eb420a] [&_i]:text-white motion-safe:[&_i]:transition-transform hover:[&_i]:rotate-12"
-            href="/projects"
+            href={featured.projects}
           >
-            <span>View all projects</span>
+            <span>{featured.button}</span>
             <i>
               <ArrowUpRight aria-hidden />
             </i>
           </Link>
         </div>
         <p className="mb-10 max-w-[640px] leading-relaxed text-[#65615f]">
-          ParcelFlow is an Orbinex IT design concept for online stores. See how
-          a single order moves from the shop to the courier and on to the
-          customer.
+          {featured.description}
         </p>
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-[1.25fr_1fr_.97fr] [&_strong]:block [&_strong]:text-[clamp(46px,4vw,66px)] [&_strong]:font-medium [&_strong]:tracking-tight [&_strong]:leading-none">
@@ -47,21 +47,19 @@ export function HomeFeaturedWork() {
               aria-hidden
               fill="currentColor"
             />
-            <h3>Where’s my order?</h3>
-            <p>
-              Give shoppers one link to see where their parcel is, who’s
-              delivering it and when to expect it.
-            </p>
+            <h3>{featured.question}</h3>
+            <p>{featured.answer}</p>
             <div className="mt-auto flex items-center justify-between gap-2 border-t border-white/40 pt-6 [&_a]:grid [&_a]:size-11 [&_a]:place-items-center [&_a]:rounded-full [&_a]:bg-white/10">
               <div className="flex items-center gap-3 text-[15px] font-medium leading-normal tracking-normal [&_small]:block [&_small]:font-normal [&_small]:opacity-75 [&_i]:grid [&_i]:size-10 [&_i]:shrink-0 [&_i]:place-items-center [&_i]:rounded-full [&_i]:bg-[#fff0e9] [&_i]:text-[#c73805]">
                 <i>
                   <Package aria-hidden />
                 </i>
                 <div>
-                  ParcelFlow<small>Product concept</small>
+                  {featured.project}
+                  <small>{featured.type}</small>
                 </div>
               </div>
-              <Link href="/projects" aria-label="View projects">
+              <Link href={featured.projects} aria-label={featured.button}>
                 <ArrowUpRight aria-hidden />
               </Link>
             </div>
@@ -69,10 +67,8 @@ export function HomeFeaturedWork() {
 
           <div className="grid gap-4 md:grid-rows-[1fr_1.05fr]">
             <div className="flex flex-col rounded-3xl border border-stone-200 p-6 xl:p-8 [&_h3]:mb-12 [&_h3]:text-[15px] [&_strong]:mt-auto [&_span]:text-[.54em] [&_span]:text-[#eb420a]">
-              <h3>Sample order · Out for delivery</h3>
-              <strong>
-                03<span> / 04</span>
-              </strong>
+              <h3>{featured.status}</h3>
+              <strong>{featured.orderProgress}</strong>
               <div
                 aria-hidden
                 className="mt-5 h-2 rounded-full bg-stone-100 before:block before:h-full before:w-3/4 before:rounded-full before:bg-[#eb420a]"
@@ -84,17 +80,15 @@ export function HomeFeaturedWork() {
                 aria-hidden
                 fill="currentColor"
               />
-              <h3>Which orders need attention?</h3>
-              <p>
-                Spot late pickups and failed deliveries before customers have to
-                ask.
-              </p>
+              <h3>{featured.heading}</h3>
+              <p>{featured.dashboardCopy}</p>
               <div className="mt-auto flex items-center gap-3 text-[15px] font-medium leading-normal tracking-normal [&_small]:block [&_small]:font-normal [&_small]:opacity-75 [&_i]:grid [&_i]:size-10 [&_i]:shrink-0 [&_i]:place-items-center [&_i]:rounded-full [&_i]:bg-[#fff0e9] [&_i]:text-[#c73805]">
                 <i>
                   <Store aria-hidden />
                 </i>
                 <div>
-                  Merchant dashboard<small>Web application</small>
+                  {featured.dashboard}
+                  <small>{featured.platform}</small>
                 </div>
               </div>
             </article>
@@ -113,24 +107,26 @@ export function HomeFeaturedWork() {
                   <Route aria-hidden />
                 </i>
                 <div>
-                  Live route view<small>Customer tracking page</small>
+                  {featured.route}
+                  <small>{featured.tracking}</small>
                 </div>
               </div>
             </div>
             <div className="flex items-center justify-between rounded-3xl bg-linear-to-br from-[#eb420a] to-[#cb3503] p-6 text-sm text-white xl:p-8 [&_strong]:mb-2 [&_i]:grid [&_i]:size-12 [&_i]:place-items-center [&_i]:rounded-full [&_i]:bg-white [&_i]:text-[#eb420a]">
               <div>
-                <strong>03</strong>Connected views
+                <strong>{featured.viewCount}</strong>
+                {featured.views}
               </div>
               <i>
                 <Truck aria-hidden />
               </i>
             </div>
             <Link
-              href="/contact"
+              href={featured.contact}
               className="flex items-center gap-4 rounded-xl border border-stone-200 px-5 py-3 text-sm hover:bg-[#fff4f0] [&_span]:size-3 [&_span]:rounded-full [&_span]:bg-[#eb420a] [&_span]:ring-4 [&_span]:ring-[#fff0eb] [&_svg]:ml-auto"
             >
               <span />
-              Discuss your project
+              {featured.contactButton}
               <ArrowUpRight size={18} aria-hidden />
             </Link>
           </div>

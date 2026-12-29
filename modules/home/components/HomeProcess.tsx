@@ -1,171 +1,148 @@
 "use client";
 
+import { process } from "../data/data";
 import { useState } from "react";
 import { Search, ClipboardList, PenLine, CodeXml, Rocket } from "lucide-react";
-import type { HomeData } from "../types";
 
-const steps = [
-  {
-    icon: Search,
-    title: "Explore",
-    summary: "We learn how your customers work and where they get stuck.",
-    detail:
-      "We walk through a real customer task with your team and agree on the problem the first release should solve.",
-  },
-  {
-    icon: ClipboardList,
-    title: "Set priorities",
-    summary: "We choose the essential features and map out the first release.",
-    detail:
-      "You get a project plan with milestones, cost estimates and a clear list of what can wait until the next release.",
-  },
-  {
-    icon: PenLine,
-    title: "Prototype",
-    summary: "We turn key screens into a prototype you can try on any device.",
-    detail:
-      "You click through the main tasks on mobile and desktop. We revise the screens together before writing production code.",
-  },
-  {
-    icon: CodeXml,
-    title: "Build & test",
-    summary:
-      "We build in small releases and test each feature as it takes shape.",
-    detail:
-      "We connect your tools, test the main workflows and share a working preview so your team can give feedback.",
-  },
-  {
-    icon: Rocket,
-    title: "Launch & refine",
-    summary: "We go live, monitor performance and plan the next improvements.",
-    detail:
-      "We deploy your product, show your team how to run it and use feedback from the first customers to guide updates.",
-  },
-];
+const icons = { Search, ClipboardList, PenLine, CodeXml, Rocket };
+const steps = process.steps.map((item) => ({
+  ...item,
+  icon: icons[item.icon],
+  href: "href" in item ? item.href : undefined,
+}));
 
-export function HomeProcess({ process }: Pick<HomeData, "process">) {
-  const [active, setActive] = useState(4);
+export function HomeProcess() {
+  const [active, setActive] = useState(0);
   const current = steps[active];
-  const ActiveIcon = current.icon;
+  const Icon = current.icon;
+  const number = (i: number) => String(i + 1).padStart(2, "0");
   return (
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="scroll-mt-28 bg-[#f8f9f8] px-4 py-14 text-[#242424] sm:px-[5vw] lg:py-20"
+      className="scroll-mt-28 bg-white px-5 py-16 text-[#201e1d] sm:px-8 lg:py-24"
     >
-      <div className="mx-auto max-w-[1240px]">
-        <div className="flex flex-col justify-between gap-4 border-b border-stone-200 pb-7 md:flex-row md:items-center">
+      <div className="mx-auto max-w-[1216px]">
+        <div className="mb-9 flex flex-col gap-4 md:flex-row md:items-end md:justify-between lg:mb-14">
           <div>
-            <p className="text-xs font-semibold tracking-widest uppercase">
-              <span aria-hidden className="mr-2 text-[#eb420a]"></span>
+            <p className="flex items-center gap-3 text-xs font-semibold tracking-[.16em] uppercase before:h-px before:w-9 before:bg-[#eb420a]">
               {process.label}
             </p>
             <h2
               id="process-heading"
-              className="mt-5 text-[clamp(2.15rem,4vw,3.75rem)] leading-none font-semibold tracking-[-0.055em] uppercase"
+              className="mt-5 text-[clamp(2.25rem,4.4vw,4.5rem)] leading-none font-semibold tracking-[-.055em] uppercase"
             >
-              How we <span className="text-[#eb420a]">work</span>
+              {process.title.trim()}{" "}
+              <span className="text-[#eb420a]">{process.accent}.</span>
             </h2>
           </div>
-          <p className="max-w-sm text-[15px] leading-relaxed text-stone-600">
-            Follow an Orbinex IT project from the first conversation to the
-            first customer and beyond.
+          <p className="max-w-sm leading-relaxed text-stone-600">
+            {process.description}
           </p>
         </div>
-        <div className="relative my-6 grid gap-2 lg:mt-16 lg:mb-10 lg:grid-cols-5 lg:gap-5 lg:px-2">
-          <svg
-            aria-hidden
-            viewBox="0 0 1000 80"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute bottom-10 hidden h-20 w-full lg:block"
-          >
-            <path
-              d="M0 64 C100 64 100 12 200 12 S300 64 400 64 S500 12 600 12 S700 64 800 64 S900 12 1000 12"
-              stroke="#eb420a"
-              strokeWidth="1.5"
-              fill="none"
-              strokeDasharray="62 4 5 4 5 4 5 4 5 4"
-              pathLength="500"
-            />
-          </svg>
-          {steps.map(({ icon: Icon, title, summary }, i) => {
-            const selected = i === active;
-            return (
-              <button
-                type="button"
-                key={title}
-                aria-pressed={selected}
-                aria-controls="process-detail"
-                onClick={() => setActive(i)}
-                className={`group relative flex cursor-pointer items-center gap-3 rounded-2xl text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d83803] lg:gap-0 lg:text-center ${i % 2 ? "lg:flex-col-reverse lg:pb-14" : "lg:flex-col lg:pt-14"}`}
-              >
-                <span
-                  className={`z-10 grid size-9 shrink-0 place-items-center rounded-full border text-sm font-medium motion-safe:transition-all ${selected ? "border-[#eb420a] bg-[#eb420a] text-white shadow-[0_0_0_4px_#fddacb,0_0_20px_#eb420a55]" : "border-stone-300 bg-white text-stone-500 group-hover:border-[#eb420a]"}`}
-                >
-                  0{i + 1}
-                </span>
-                <span
-                  aria-hidden
-                  className={`hidden h-10 w-px lg:block ${selected ? "bg-[#f69c7e]" : "bg-stone-300"}`}
-                />
-                <span
-                  className={`flex w-full flex-1 items-center gap-3 rounded-2xl border p-3 shadow-[0_5px_20px_#00000008] motion-safe:transition-all motion-safe:duration-300 lg:min-h-[210px] lg:flex-col lg:justify-center lg:gap-2 lg:px-4 lg:py-5 ${selected ? "border-[#eb420a] bg-white" : "border-stone-200 bg-[#fcfcfc] group-hover:border-[#f69c7e]"}`}
-                >
-                  <span
-                    className={`grid size-10 shrink-0 place-items-center rounded-xl motion-safe:transition-colors lg:mb-2 lg:size-12 ${selected ? "bg-[#eb420a] text-white" : "bg-[#f2f3f4] text-[#d83803]"}`}
+        <div className="grid gap-7 lg:grid-cols-[1fr_1.12fr] lg:gap-16">
+          <ol className="divide-y divide-stone-200 border-y border-stone-200">
+            {steps.map(({ title, summary, detail, icon: StepIcon }, i) => {
+              const selected = i === active;
+              return (
+                <li key={title}>
+                  <button
+                    type="button"
+                    aria-pressed={selected}
+                    aria-controls="process-preview"
+                    onClick={() => setActive(i)}
+                    className="group flex w-full cursor-pointer items-center gap-4 py-5 text-left focus-visible:outline-2 focus-visible:outline-[#eb420a] sm:gap-6"
                   >
-                    <Icon aria-hidden size={21} />
-                  </span>
-                  <span className="text-base font-semibold tracking-tight">
-                    {title}
-                  </span>
-                  <span className="hidden text-sm leading-relaxed text-stone-600 lg:block">
-                    {summary}
-                  </span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        <div className="flex flex-col gap-3 rounded-3xl border border-stone-200 bg-white/75 p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-8">
+                    <span
+                      className={`grid size-10 shrink-0 place-items-center rounded-full text-sm font-semibold tabular-nums transition-colors sm:size-12 ${selected ? "bg-[#d83803] text-white shadow-lg shadow-orange-600/20" : "bg-stone-100 text-stone-600 group-hover:bg-[#fff0e9]"}`}
+                    >
+                      {number(i)}
+                    </span>
+                    <span
+                      className={`flex-1 text-xl font-medium tracking-[-.04em] transition-colors group-hover:text-[#c83705] sm:text-2xl ${selected ? "text-[#c83705]" : ""}`}
+                    >
+                      {title}
+                    </span>
+                    <StepIcon
+                      aria-hidden
+                      className={selected ? "text-[#eb420a]" : "text-stone-400"}
+                    />
+                  </button>
+                  <div
+                    aria-hidden={!selected}
+                    className={`grid motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-300 ${selected ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="pb-6 pl-14 text-[15px] leading-relaxed text-stone-600 sm:pl-[72px]">
+                        <p>{summary}</p>
+                        <p className="mt-2 lg:hidden">{detail}</p>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
           <div
-            id="process-detail"
-            aria-live="polite"
-            aria-atomic="true"
-            className="flex flex-1 items-start gap-4 sm:items-center sm:gap-6"
+            id="process-preview"
+            className="relative isolate hidden flex-col overflow-hidden rounded-[2rem] border border-[#ffddd0] bg-[radial-gradient(ellipse_at_70%_16%,#ffba96,#ffede2_50%,#fff9f6_80%)] p-9 lg:flex"
           >
-            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#eb420a] text-white sm:size-14">
-              <ActiveIcon aria-hidden size={25} />
-            </span>
-            <div>
-              <p className="flex items-center gap-3 text-xs font-semibold tracking-widest text-[#bc3506] uppercase">
-                Step 0{active + 1}
-                <span className="h-px w-7 bg-stone-200" />
-              </p>
-              <h3 className="mt-2 text-xl font-semibold tracking-tight">
-                {current.title}
-              </h3>
-              <p className="mt-1 max-w-3xl text-sm leading-relaxed text-stone-600 sm:text-base">
-                {current.detail}
-              </p>
+            <div
+              aria-hidden
+              className="absolute inset-0 -z-10 bg-[radial-gradient(#c4481626_1px,transparent_1px)] bg-size-[16px_16px] [mask-image:linear-gradient(black,transparent_75%)]"
+            />
+            <div className="flex items-center justify-between text-xs font-semibold tracking-widest text-[#993006] uppercase">
+              <span>
+                {process.step.replace(/0$/, "").trim()} {number(active)}
+              </span>
+              <div className="flex gap-1.5">
+                {steps.map((s, i) => (
+                  <span
+                    key={s.title}
+                    className={`h-1.5 w-6 rounded-full transition-colors ${i <= active ? "bg-[#eb420a]" : "bg-white"}`}
+                  />
+                ))}
+              </div>
             </div>
-          </div>
-          <div className="flex justify-center">
-            {steps.map(({ title }, i) => (
-              <button
-                type="button"
-                key={title}
-                onClick={() => setActive(i)}
-                aria-label={title}
-                aria-pressed={i === active}
-                aria-controls="process-detail"
-                className="grid h-10 min-w-7 cursor-pointer place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-[#d83803]"
-              >
-                <span
-                  className={`h-2.5 rounded-full motion-safe:transition-all ${i === active ? "w-8 bg-[#eb420a]" : "w-2.5 bg-stone-300"}`}
+            <div
+              aria-hidden
+              className="relative grid min-h-64 flex-1 place-items-center"
+            >
+              {Array.from({ length: 13 }, (_, i) => (
+                <div
+                  key={i}
+                  className="absolute h-32 w-[69%] rounded-[100%] border border-[#eb420a]/35 motion-safe:transition-transform motion-safe:duration-700"
+                  style={{
+                    transform: `rotate(${i * 5 - 45 + active * 36}deg)`,
+                  }}
                 />
-              </button>
-            ))}
+              ))}
+              <div className="relative grid size-28 -rotate-6 place-items-center rounded-[32%] border-4 border-white/60 bg-linear-to-br from-[#ff9861] via-[#ef480d] to-[#b62900] text-white shadow-[0_18px_36px_#c4400540,inset_0_2px_4px_#ffffff80]">
+                <Icon
+                  key={active}
+                  size={54}
+                  strokeWidth={1.4}
+                  className="motion-safe:animate-in motion-safe:zoom-in-75 motion-safe:duration-500"
+                />
+              </div>
+            </div>
+            <div
+              aria-live="polite"
+              aria-atomic="true"
+              className="relative rounded-3xl border border-white bg-white/90 p-6 shadow-sm backdrop-blur-md"
+            >
+              <div
+                key={active}
+                className="motion-safe:animate-in motion-safe:slide-in-from-bottom-2 motion-safe:fade-in motion-safe:duration-300"
+              >
+                <h3 className="text-2xl font-semibold tracking-tight">
+                  {current.title}
+                </h3>
+                <p className="mt-2 leading-relaxed text-stone-600">
+                  {current.detail}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -19,8 +19,8 @@ function Profile({ leader }: { leader: (typeof leaders)[number] }) {
   const zoom = portraitZoom[leader.photo] ?? 1.17;
 
   return (
-    <li>
-      <article className="group overflow-hidden rounded-[28px] border border-stone-200 bg-white p-2 hover:border-[#f6af98] hover:shadow-[0_14px_44px_#eb420a12] motion-safe:transition-all motion-safe:duration-300 motion-safe:hover:-translate-y-1">
+    <li className="min-w-0">
+      <article className="group h-full overflow-hidden rounded-[28px] border border-stone-200 bg-white p-2 hover:border-[#f6af98] hover:shadow-[0_14px_44px_#eb420a12] motion-safe:transition-all motion-safe:duration-300 motion-safe:hover:-translate-y-1">
         <div className="relative grid aspect-[1/1.04] place-items-center overflow-hidden rounded-[21px] isolate bg-linear-to-br from-[#fff4f0] via-[#f6af98] to-[#eb420a]">
           <div
             aria-hidden="true"
@@ -76,13 +76,13 @@ function Profile({ leader }: { leader: (typeof leaders)[number] }) {
             aria-expanded={open}
             aria-controls={id}
             onClick={() => setOpen((old) => !old)}
-            className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-2xl px-3 py-5 text-left focus-visible:outline-2 focus-visible:outline-[#d83803] xl:px-5"
+            className="flex w-full cursor-pointer items-start justify-between gap-2 rounded-2xl px-3 py-5 text-left focus-visible:outline-2 focus-visible:outline-[#d83803] xl:px-5"
           >
-            <span>
-              <span className="block text-[clamp(1.25rem,1.8vw,1.65rem)] leading-tight font-medium tracking-[-0.04em]">
+            <span className="min-w-0">
+              <span className="block text-base leading-[1.3] font-semibold tracking-[-0.025em] wrap-anywhere xl:text-[17px]">
                 {leader.name}
               </span>
-              <span className="mt-1.5 block text-sm font-normal text-stone-600">
+              <span className="mt-1.5 block text-sm leading-5 wrap-anywhere font-normal text-stone-600">
                 {leader.role}
               </span>
               <span className="sr-only">{data.bioLabel}</span>
@@ -184,7 +184,7 @@ export function TeamLeadership() {
         </div>
         <ul
           ref={list}
-          className="grid items-start gap-5 md:grid-cols-3 xl:gap-7"
+          className="grid auto-rows-fr items-stretch gap-5 md:grid-cols-3 xl:gap-7"
         >
           {leaders.map((leader) => (
             <Profile key={leader.name} leader={leader} />
