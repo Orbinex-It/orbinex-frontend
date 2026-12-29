@@ -115,6 +115,13 @@ export const teamMembers = {
       photo: "/images/team/members/tapu.png",
       bio: "Advises the team on contracts and legal matters.",
     },
+    {
+      name: "Ruhul Amin Rifat",
+      role: "Office Executive",
+      department: "Marketing",
+      photo: "/images/team/members/rifat.png",
+      bio: "Advises the team on contracts and legal matters.",
+    },
   ],
 };
 
