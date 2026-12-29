@@ -1,5 +1,6 @@
 "use client";
 
+import { services } from "../data/data";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import {
@@ -14,16 +15,16 @@ import {
   Layers,
   Zap,
 } from "lucide-react";
-import type { HomeData } from "../types";
 
-const themes = [
-  [CodeXml, "Web", "Frontend & backend", "#eb420a"],
-  [Smartphone, "Mobile", "iOS & Android", "#4960d8"],
-  [Workflow, "Integration", "APIs & connected systems", "#008578"],
-  [PenTool, "Design", "Research & prototyping", "#9638bf"],
-  [ShoppingBag, "Commerce", "Storefronts & checkout", "#267445"],
-  [BrainCircuit, "Automation", "AI & workflows", "#cb4906"],
-] as const;
+const icons = {
+  CodeXml,
+  Smartphone,
+  Workflow,
+  PenTool,
+  ShoppingBag,
+  BrainCircuit,
+};
+const themes = services.themes;
 
 function themeIndex(key: string) {
   if (/e.?commerce|shop|cart/.test(key)) return 4;
@@ -35,7 +36,8 @@ function themeIndex(key: string) {
 }
 
 function Artwork({ index }: { index: number }) {
-  const [Icon, name, , accent] = themes[index];
+  const [id, name, , accent] = themes[index];
+  const Icon = icons[id];
   return (
     <div
       aria-hidden
@@ -114,7 +116,7 @@ function Artwork({ index }: { index: number }) {
   );
 }
 
-export function HomeServices({ services }: Pick<HomeData, "services">) {
+export function HomeServices() {
   const list = useRef<HTMLOListElement>(null);
   useEffect(() => {
     const root = list.current;
@@ -179,11 +181,10 @@ export function HomeServices({ services }: Pick<HomeData, "services">) {
     <section
       id="services"
       aria-labelledby="services-title"
-      className="isolate scroll-mt-28 bg-white px-4 py-16 text-[#201e1d] sm:px-[5vw] lg:py-24"
+      className="isolate scroll-mt-28 bg-white px-5 py-16 text-[#201e1d] sm:px-8 lg:py-24"
     >
-      <div className="mx-auto max-w-[1240px]">
-        <p className="text-xs font-semibold tracking-widest uppercase">
-          <span aria-hidden className="mr-2 text-[#eb420a]"></span>
+      <div className="mx-auto max-w-[1216px]">
+        <p className="flex items-center gap-3 text-xs font-semibold tracking-[.16em] uppercase before:h-px before:w-9 before:bg-[#eb420a]">
           {services.label}
         </p>
         <h2
@@ -196,7 +197,7 @@ export function HomeServices({ services }: Pick<HomeData, "services">) {
         <ol ref={list} className="relative grid list-none gap-8 md:gap-12">
           {services.items.map(({ title, icon, description }, i) => {
             const index = themeIndex((icon + " " + title).toLowerCase());
-            const words = title.split(" ");
+
             return (
               <li
                 key={title}
@@ -212,38 +213,68 @@ export function HomeServices({ services }: Pick<HomeData, "services">) {
                   }
                 }}
               >
-                <article className="grid origin-top items-center gap-5 rounded-[26px] border border-stone-200 bg-[#fffefd] p-5 shadow-[0_12px_38px_#4211000c] sm:p-8 md:grid-cols-[1.08fr_1fr] md:gap-10 lg:min-h-[min(490px,65svh)] lg:p-12">
-                  <div className="flex h-full flex-col">
-                    <span
+                <article className="group/card grid origin-top gap-5 rounded-[2rem] border border-stone-200 bg-white p-3 shadow-[0_12px_45px_#4211000a] transition-colors hover:border-[#f6af98] md:grid-cols-2 md:p-4">
+                  <div className="flex flex-col items-start px-3 pt-3 pb-1 sm:p-5 lg:p-9">
+                    <div
                       aria-hidden
-                      className="mb-3 text-2xl font-medium tracking-tight"
+                      className="mb-6 flex items-center gap-5 lg:mb-10"
                     >
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <h3 className="mt-auto text-[clamp(1.6rem,3vw,3rem)] leading-[1.1] font-medium tracking-[-0.05em] md:order-2">
-                      <span className="text-[#d83803]">{words[0]}</span>{" "}
-                      {words.slice(1).join(" ")}
-                    </h3>
-                    <p className="mt-2 text-sm text-stone-600 md:order-3">
+                      <span className="bg-linear-to-br from-[#ff925c] via-[#eb420a] to-[#b32c00] bg-clip-text text-6xl leading-none font-semibold tracking-[-.075em] text-transparent tabular-nums lg:text-[5rem]">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="flex items-center gap-1.5">
+                        {services.items.map((item, n) => (
+                          <span
+                            key={item.title}
+                            className={
+                              n === i
+                                ? "h-1.5 w-7 rounded-full bg-[#eb420a]"
+                                : "size-1.5 rounded-full bg-stone-200"
+                            }
+                          />
+                        ))}
+                      </span>
+                    </div>
+                    <p className="mb-2 text-xs font-semibold tracking-[.1em] text-[#ac3106] uppercase">
                       {themes[index][2]}
                     </p>
-                    <p className="my-4 max-w-[56ch] text-[15px] leading-relaxed text-stone-700 md:order-1 md:mt-0 md:mb-10 lg:text-base">
+                    <h3 className="text-[clamp(1.75rem,3.1vw,3rem)] leading-[1.1] font-semibold tracking-[-.055em] text-balance">
+                      {title}
+                    </h3>
+                    <p className="mt-4 mb-7 max-w-[48ch] text-[15px] leading-relaxed text-stone-600 lg:text-base">
                       {description}
                     </p>
                     <Link
-                      href="/contact"
-                      aria-label={"Discuss " + title}
-                      className="group order-4 mt-4 flex items-center justify-between border-t border-stone-200 pt-4 text-sm font-medium hover:text-[#d83803] focus-visible:outline-2 focus-visible:outline-[#eb420a]"
+                      href={services.contact}
+                      aria-label={services.button + " — " + title}
+                      className="group mt-auto inline-flex items-center gap-4 rounded-full bg-[#ce3705] py-2 pr-2 pl-5 text-sm font-semibold text-white! transition-colors hover:bg-[#a62a00] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#eb420a]"
                     >
-                      Talk to our experts
-                      <ArrowUpRight
-                        aria-hidden
-                        size={20}
-                        className="motion-safe:transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-                      />
+                      {services.button}
+                      <span className="grid size-9 place-items-center rounded-full bg-white text-[#d83803]">
+                        <ArrowUpRight
+                          aria-hidden
+                          size={19}
+                          className="motion-safe:transition-transform motion-safe:duration-300 group-hover:rotate-45"
+                        />
+                      </span>
                     </Link>
                   </div>
-                  <Artwork index={index} />
+                  <div
+                    className="relative isolate grid place-items-center overflow-hidden rounded-[1.35rem] bg-[#fcfaf9] py-6"
+                    style={{ color: themes[index][3] }}
+                  >
+                    <div
+                      aria-hidden
+                      className="absolute inset-0 -z-10 bg-[radial-gradient(currentColor_1px,transparent_1px)] bg-size-[20px_20px] opacity-15"
+                    />
+                    <div
+                      aria-hidden
+                      className="absolute -z-10 aspect-square w-[78%] rounded-full border border-current opacity-10 shadow-[0_0_0_40px_white,0_0_0_41px_currentColor]"
+                    />
+                    <div className="w-full motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover/card:scale-105">
+                      <Artwork index={index} />
+                    </div>
+                  </div>
                 </article>
               </li>
             );
