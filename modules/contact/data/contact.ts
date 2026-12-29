@@ -29,11 +29,13 @@ export const contact = {
     ],
     message: "Project details",
     placeholder: "Tell us about your goals, timeline or budget…",
-    submit: "Open email draft",
-    copy: "Copy message",
-    copied: "Message copied.",
-    fallback: "Select and copy the draft below.",
-    note: "Review your draft in your email app, then press Send.",
+    submit: "Submit",
+    sending: "Sending…",
+    success: "Thanks! Your enquiry has been submitted.",
+    error: "We couldn't confirm submission. Please retry or email us directly.",
+    invalid: "Check your name, email and project details.",
+    limit: "Too many attempts. Please try again in a few minutes.",
+    note: "We’ll reply to the email address you provide.",
     subject: "Orbinex IT project enquiry",
     required: "Please enter your name and project details.",
   },
@@ -99,12 +101,12 @@ export const contactFAQ = {
     },
     {
       question: "Does the contact form send my email?",
-      answer: `“${contact.form.submit}” opens your email app. Review the draft and press Send there. If nothing opens, choose “${contact.form.copy}” and paste the message into an email to ${contact.email}.`,
+      answer: `Yes. Submit sends your enquiry directly to ${contact.email}. You don’t need to open an email app.`,
     },
     {
       question: "Do I need a project brief or design files?",
       answer:
-        "A few sentences are enough to start. If you already have a brief, sketches or screenshots, attach them in your email app. Please leave out passwords and private customer data.",
+        "A few sentences are enough to start. If you already have a brief, sketches or screenshots, include a link in your message. Please leave out passwords and private customer data.",
     },
     {
       question: "How can I arrange a call?",
